@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-5J5jYkTY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C-N2U7mZ.css">
+    <script type="module" crossorigin src="./assets/index-CCSZ2CRH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CwoceIv1.css">
   </head>
   <body>
     <div id="app">
@@ -910,9 +910,17 @@
                 <button type="button" class="input-seg-btn" data-staff-favour="artillery">Artillery</button>
                 <button type="button" class="input-seg-btn" data-staff-favour="anti_armour">Anti-Tank</button>
               </div>
-              <label class="sc-target-row">Attack first <select id="sc-target"></select></label>
+              <div id="sc-target-box">
+                <label class="sc-target-row"><span id="sc-target-label">Attack first</span> <select id="sc-target"></select></label>
+                <div id="sc-target-about" class="staff-scope-desc"></div>
+              </div>
               <div id="sc-hint" class="sc-hint hidden"></div>
               <button id="btn-sc-send" type="button" class="sc-send">SEND ORDERS NOW</button>
+              <div id="sc-plan-box">
+                <div class="sc-plan-head"><span id="sc-plan-title"></span><span id="sc-plan-time"></span></div>
+                <div id="sc-plan"></div>
+                <div id="sc-earlier" class="staff-scope-desc"></div>
+              </div>
               <div class="cheat-subhead">OWN FORCES</div>
               <div id="sc-own" class="staff-scope-desc"></div>
               <div id="sc-notes" class="sc-notes"></div>
