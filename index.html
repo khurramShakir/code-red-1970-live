@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-BBkzFeEI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CANNTOWm.css">
+    <script type="module" crossorigin src="./assets/index-uszopzry.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C2-Ck7ri.css">
   </head>
   <body>
     <div id="app">
@@ -196,7 +196,7 @@
                 </div>
                 <span class="skirmish-hint">Click any ● color dot to customize • Set independent Difficulty &amp; AI Brain (Math AI / Gemini / Claude / ChatGPT) per opponent!</span>
               </div>
-              <div id="skirmish-llm-status" class="llm-status-strip">🤖 Math AI Ready • Checking local LLM relay (Gemini / Claude / ChatGPT)…</div>
+              <div id="skirmish-llm-status" class="llm-status-strip">🤖 Math AI Ready</div>
               <div id="skirmish-roster" class="skirmish-roster-grid"></div>
               <div class="config-row config-row-4">
                 <div class="config-group">
@@ -709,6 +709,15 @@
               <div id="hud-staff-scope-desc" class="staff-scope-desc">Manual control. Enable Base &amp; Econ or Full Co-Pilot for AI assistance.</div>
             </div>
 
+            <div id="hud-assistant-section" class="hud-pop-section">
+              <div class="hud-pop-section-label">OUTSIDE AI ASSISTANT</div>
+              <div class="input-seg-group staff-scope-group assistant-group">
+                <button type="button" class="input-seg-btn active" data-assistant="off">Off</button>
+                <button type="button" class="input-seg-btn" data-assistant="on">On</button>
+              </div>
+              <div id="hud-assistant-status" class="staff-scope-desc" role="status"></div>
+            </div>
+
             <div class="hud-pop-section">
               <div class="hud-pop-section-label">AUDIO</div>
               <div class="hud-pop-audio-row">
@@ -739,7 +748,7 @@
             <button id="btn-save-match" class="game-menu-item" title="Save Match Progress to Browser">💾 Save Match</button>
             <button id="btn-transcript" class="game-menu-item" title="Open Strategic Battle Transcript &amp; LLM Reasoning Log">📜 Battle Log</button>
             <button id="btn-hand-to-ai" class="game-menu-item hand-ai-btn hidden" title="Hand your army over to an AI General and watch. Online it always plays at fair Normal level">🤖 Spectate (AI Takeover)</button>
-            <button id="btn-staff-autopilot" class="game-menu-item staff-btn" title="Toggle Tactical Staff Auto-Micro for your base (MCP Strategic General mode)">🎖️ Staff Autopilot</button>
+            <button id="btn-staff-autopilot" class="game-menu-item staff-btn" title="Toggle Tactical Staff Auto-Micro for your base">🎖️ Staff Autopilot</button>
             <div class="game-menu-divider"></div>
             <button id="btn-menu" class="game-menu-item danger" title="Stop current battle and return to Main Menu">✕ End Match &amp; Exit</button>
           </div>
