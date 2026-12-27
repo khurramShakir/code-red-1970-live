@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-BrQud3HP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1zgPNx4N.css">
+    <script type="module" crossorigin src="./assets/index-BBlgzmT4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGtoridN.css">
   </head>
   <body>
     <div id="app">
@@ -672,7 +672,7 @@
               <button id="hud-staff-pill" class="hud-staff-pill hidden" title="Staff Co-Pilot active — click to adjust scope or release locked units">● CO-PILOT</button>
               <button id="btn-speed-toggle" class="hud-btn speed-btn" title="Cycle Game Speed ([ / ] hotkeys)">0.8×</button>
               <button id="btn-diplomacy" class="hud-btn diplomacy-btn hidden" title="Diplomacy &amp; Alliances (Propose, Tribute, Revoke)">🤝 ALLY</button>
-              <button id="btn-cheat-toggle" class="hud-btn cheat-btn" title="Open Corps HQ Rear Support Console (F8) — Disabled in Online Multiplayer">⭐ CORPS</button>
+              <button id="btn-cheat-toggle" class="hud-btn cheat-btn" title="Corps HQ: Strategic Command and Rear Support (F8)">⭐ CORPS</button>
               <button id="btn-input-nav" class="hud-btn nav-prefs-btn" title="Settings &amp; Navigation Controls">⚙</button>
               <button id="btn-pause" class="hud-btn" title="Tactical Pause — issue orders while paused! (P)">PAUSE</button>
               <button id="btn-game-menu-toggle" class="hud-btn danger-btn" title="Game Menu (Save, Log, AI, Main Menu)">MENU ▾</button>
@@ -845,27 +845,72 @@
             <div id="tc-tip" class="tc-tip"></div>
           </div>
 
-          <!-- Corps HQ Rear Support Drawer (Single-Player only — strictly disabled Online!) -->
+          <!-- Corps HQ: Strategic Command and Rear Support (offline battles only) -->
           <div id="cheat-drawer" class="hidden">
             <div class="cheat-header">
-              <span>⭐ CORPS HQ — REAR COMMAND SUPPORT</span>
+              <span>⭐ CORPS HQ</span>
               <button id="btn-close-cheats">✕</button>
             </div>
-            <div class="cheat-subhead">ECONOMY &amp; TACTICAL SUPPORT</div>
-            <div class="cheat-actions">
-              <button data-cheat="money">💰 +$5,000 War Funds</button>
-              <button data-cheat="instant" id="cheat-btn-instant">⚡ Instant Build: OFF</button>
-              <button data-cheat="reveal" id="cheat-btn-reveal">🛰️ Reveal Map: OFF</button>
-              <button data-cheat="superweapon">⚡ Ready General Powers</button>
+            <div class="corps-tabs" role="tablist">
+              <button type="button" role="tab" data-corps-tab="command">🎖️ STRATEGIC COMMAND</button>
+              <button type="button" role="tab" data-corps-tab="rear">📦 REAR SUPPORT</button>
             </div>
-            <div class="corps-combat-section">
-              <div class="cheat-subhead">AIR COVER &amp; CORPS RESERVES</div>
-              <button data-cheat="air-cover" class="corps-aircover-btn" title="Scramble friendly fighter jets to strike up to 6 actively attacking enemy units">✈️ Call Air Cover (Attacking Forces)</button>
-              <div class="corps-reinforce-row">
-                <button data-cheat="reinforce-armor" id="btn-corps-armor" title="Dispatch 6 mixed vehicles marching in formation from a distant safe sector (45–60s ETA)">🛡️ Armored Column (6 Vehicles)</button>
-                <button data-cheat="reinforce-infantry" id="btn-corps-infantry" title="Dispatch 10 mixed infantry troops marching in formation from a distant safe sector (45–60s ETA)">🪖 Infantry Company (10 Troops)</button>
+            <div id="corps-tab-command" class="corps-tab-body">
+              <button id="btn-sc-emergency" type="button" class="sc-emergency" title="Every troop that is not on Hold comes back to fight at the base" disabled>🚨 Defend Base (no attack seen)</button>
+              <div class="cheat-subhead">STAFF CO-PILOT</div>
+              <div class="input-seg-group staff-scope-group">
+                <button type="button" class="input-seg-btn" data-staff-scope="off">Off</button>
+                <button type="button" class="input-seg-btn" data-staff-scope="economy">Base &amp; Econ</button>
+                <button type="button" class="input-seg-btn" data-staff-scope="full">Full Co-Pilot</button>
               </div>
-              <div id="corps-reinforce-status" class="corps-status-pill">✅ Reserves Ready — Marches in formation from safe rear sector (45–60s ETA)</div>
+              <div class="input-seg-group staff-scope-group">
+                <button type="button" class="input-seg-btn" data-staff-personality="defensive">🛡️ Defensive</button>
+                <button type="button" class="input-seg-btn" data-staff-personality="balanced">⚖️ Balanced</button>
+                <button type="button" class="input-seg-btn" data-staff-personality="aggressive">⚔️ Aggressive</button>
+              </div>
+              <div class="cheat-subhead">ORDERS TO STAFF</div>
+              <div class="sc-directives">
+                <button type="button" data-directive="improve_intel">🛰 Improve Intelligence</button>
+                <button type="button" data-directive="fortify">🛡 Fortify Defenses</button>
+                <button type="button" data-directive="improve_reserves">💰 Improve Reserves</button>
+                <button type="button" data-directive="prepare_attack">⚔ Prepare for Attack</button>
+                <button type="button" data-directive="launch_offensive">🚀 Launch Offensive</button>
+                <button type="button" data-directive="raid_economy">🔥 Raid Economy</button>
+              </div>
+              <div id="sc-about" class="staff-scope-desc"></div>
+              <div class="input-seg-group sc-favour-group" title="What to train most of">
+                <button type="button" class="input-seg-btn" data-staff-favour="balanced">Mixed</button>
+                <button type="button" class="input-seg-btn" data-staff-favour="infantry">Infantry</button>
+                <button type="button" class="input-seg-btn" data-staff-favour="armour">Vehicles</button>
+                <button type="button" class="input-seg-btn" data-staff-favour="artillery">Artillery</button>
+                <button type="button" class="input-seg-btn" data-staff-favour="anti_armour">Anti-Tank</button>
+              </div>
+              <label class="sc-target-row">Attack first <select id="sc-target"></select></label>
+              <div id="sc-hint" class="sc-hint hidden"></div>
+              <button id="btn-sc-send" type="button" class="sc-send">SEND ORDERS NOW</button>
+              <div class="cheat-subhead">OWN FORCES</div>
+              <div id="sc-own" class="staff-scope-desc"></div>
+              <div id="sc-notes" class="sc-notes"></div>
+              <div class="cheat-subhead">ENEMIES, AS FAR AS SCOUTED</div>
+              <div id="sc-intel"></div>
+            </div>
+            <div id="corps-tab-rear" class="corps-tab-body hidden">
+              <div class="cheat-subhead">ECONOMY &amp; TACTICAL SUPPORT</div>
+              <div class="cheat-actions">
+                <button data-cheat="money">💰 +$5,000 War Funds</button>
+                <button data-cheat="instant" id="cheat-btn-instant">⚡ Instant Build: OFF</button>
+                <button data-cheat="reveal" id="cheat-btn-reveal">🛰️ Reveal Map: OFF</button>
+                <button data-cheat="superweapon">⚡ Ready General Powers</button>
+              </div>
+              <div class="corps-combat-section">
+                <div class="cheat-subhead">AIR COVER &amp; CORPS RESERVES</div>
+                <button data-cheat="air-cover" class="corps-aircover-btn" title="Scramble friendly fighter jets to strike up to 6 actively attacking enemy units">✈️ Call Air Cover (Attacking Forces)</button>
+                <div class="corps-reinforce-row">
+                  <button data-cheat="reinforce-armor" id="btn-corps-armor" title="Dispatch 6 mixed vehicles marching in formation from a distant safe sector (45–60s ETA)">🛡️ Armored Column (6 Vehicles)</button>
+                  <button data-cheat="reinforce-infantry" id="btn-corps-infantry" title="Dispatch 10 mixed infantry troops marching in formation from a distant safe sector (45–60s ETA)">🪖 Infantry Company (10 Troops)</button>
+                </div>
+                <div id="corps-reinforce-status" class="corps-status-pill">✅ Reserves Ready — Marches in formation from safe rear sector (45–60s ETA)</div>
+              </div>
             </div>
           </div>
 
