@@ -36,7 +36,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-kAJUWXWu.js"></script>
+    <script type="module" crossorigin src="./assets/index-DR9nn6LU.js"></script>
     
   </head>
   <body>
@@ -59,7 +59,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BzBqJt03.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BfOBDDaw.css">
     <div id="app">
       <!-- Main Menu / Campaign Select Overlay -->
       <div id="menu-overlay" class="overlay">
@@ -76,6 +76,15 @@
             </div>
           </div>
 
+          <!-- Only after the browser stopped the game during a battle (src/ui/battleKeeper.ts) -->
+          <div id="restart-banner" class="resume-battle-banner restart-banner hidden" role="status">
+            <div class="restart-info"><b id="restart-text"></b><small id="restart-facts"></small></div>
+            <div class="resume-battle-actions">
+              <button id="btn-restart-resume" class="resume-battle-btn">Continue the battle</button>
+              <button id="btn-restart-close" class="resume-battle-end-btn">Close</button>
+            </div>
+          </div>
+
           <header class="cp-head">
             <div class="cp-top">
               <div class="cp-brand">
@@ -88,6 +97,12 @@
                     <span>Drawing</span>
                     <button data-engine="pixi" class="active" title="Fast drawing with the graphics chip">WebGL</button>
                     <button data-engine="canvas" title="Plain drawing for older devices">Canvas</button>
+                  </div>
+                  <div class="cp-engine" role="group" aria-label="Graphics">
+                    <span>Graphics</span>
+                    <button data-graphics="auto" title="The game chooses for this device">Auto</button>
+                    <button data-graphics="light" title="Lower resolution, needs less memory">Light</button>
+                    <button data-graphics="standard" title="Full quality">Standard</button>
                   </div>
                   <button id="btn-hd-packs" title="Detailed building pictures for each country, kept on this device">HD packs</button>
                   <button id="btn-open-replay" title="Watch a recorded battle or load a replay file">Replays</button>
@@ -815,6 +830,16 @@
                 <button id="btn-sfx-toggle" class="hud-btn" title="Toggle Sound Effects">🔊 SFX</button>
                 <button id="btn-voice-toggle" class="hud-btn" title="Toggle Commander Voice">🎙️ EVA</button>
               </div>
+            </div>
+
+            <div class="hud-pop-section">
+              <div class="hud-pop-section-label">GRAPHICS</div>
+              <div class="input-seg-group staff-scope-group">
+                <button type="button" class="input-seg-btn" data-graphics="auto">Auto</button>
+                <button type="button" class="input-seg-btn" data-graphics="light">Light</button>
+                <button type="button" class="input-seg-btn" data-graphics="standard">Standard</button>
+              </div>
+              <div class="staff-scope-desc" data-graphics-note></div>
             </div>
 
             <div class="hud-pop-section">
