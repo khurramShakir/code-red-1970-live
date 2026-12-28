@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-BeKa2CXd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dk2EQw8T.css">
+    <script type="module" crossorigin src="./assets/index-CCPDId5_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CANHVGGj.css">
   </head>
   <body>
     <div id="app">
@@ -915,8 +915,33 @@
             </div>
             <div id="hq-status" class="hq-status">
               <div class="hq-credits"><span>Credits</span><b id="hq-credits"></b></div>
+              <button type="button" id="hq-level-now" title="Change your level of command"></button>
               <button type="button" id="hq-standing" data-hq-open="orders" title="Change the standing order"></button>
               <button type="button" id="hq-guard" data-hq-open="overview" title="See your base defense"></button>
+            </div>
+            <!-- The first step of a battle, and later behind the level in the strip -->
+            <div id="hq-level" class="hq-body">
+              <h3>How do you want to command?</h3>
+              <div class="hq-levels">
+                <section class="hq-level-card" data-level="strategic">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.4 4.2 1.1 6L12 16.6l-5.3 2.9 1.1-6L3.4 9.3l6-.7z"/></svg>
+                  <h4>Strategic</h4><p>You give the orders</p>
+                  <dl><div><dt>You</dt><dd>Set the goal, such as Attack</dd></div>
+                    <div><dt data-ai-commander>Sector Commander</dt><dd>Leads the troops and runs the base</dd></div></dl>
+                  <button type="button" class="hq-primary" data-hq-level="full"><b>Take Strategic Command</b><small>You can still move any unit yourself</small></button>
+                </section>
+                <section class="hq-level-card" data-level="tactical">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>
+                  <h4>Tactical</h4><p>You lead the troops</p>
+                  <dl><div><dt>You</dt><dd>Move every unit yourself</dd></div>
+                    <div><dt data-ai-commander>Sector Commander</dt><dd>Runs the base, if you want</dd></div></dl>
+                  <div class="hq-level-pair">
+                    <button type="button" data-hq-level="economy"><b>Tactical, with help</b><small>It runs Base &amp; Econ</small></button>
+                    <button type="button" data-hq-level="off"><b>Tactical, alone</b><small>You run the base, too</small></button>
+                  </div>
+                </section>
+              </div>
+              <p class="hq-note">You can change this at any time: tap your level at the top of this screen.</p>
             </div>
             <div id="corps-tab-command" class="hq-body">
               <div data-hq-page="overview" class="hq-overview">
@@ -932,8 +957,8 @@
 
               <div data-hq-page="orders" class="hidden">
                 <div class="hq-parts" role="tablist" aria-label="Kind of order">
-                  <button type="button" role="tab" data-hq-part="battle">Battle plans</button>
                   <button type="button" role="tab" data-hq-part="standing" id="hq-part-standing">Standing order</button>
+                  <button type="button" role="tab" data-hq-part="battle">Battle plans</button>
                 </div>
                 <div id="hq-battle" class="hq-battle">
                   <div id="bp-cards" class="bp-cards"></div>
@@ -973,20 +998,8 @@
                   <p id="sc-plan-empty" class="hq-empty">No standing order. Pick one to see the steps your <span data-ai-commander>Sector Commander</span> would take.</p>
                   <div id="sc-plan"></div>
                   <p id="sc-earlier" class="hq-note"></p>
-                  <h3>Your level of command</h3>
-                  <div class="hq-field"><span>You command</span>
-                    <div class="hq-seg hq-scope">
-                      <button type="button" data-command-level="tactical"><b>Tactical</b><small>You lead the troops</small></button>
-                      <button type="button" data-command-level="strategic"><b>Strategic</b><small>You give the orders</small></button>
-                    </div></div>
-                  <div class="hq-field"><span><span data-ai-commander>Sector Commander</span> (AI)</span>
-                    <div class="hq-seg hq-scope" data-level-part="tactical">
-                      <button type="button" data-staff-scope="economy">Base &amp; Econ</button>
-                      <button type="button" data-staff-scope="off">None</button>
-                    </div>
-                    <div class="hq-both hidden" data-level-part="strategic">Does Tactical and Base &amp; Econ</div></div>
-                  <p id="sc-scope-about" class="hq-note"></p>
-                  <div class="hq-field"><span>Its style</span>
+                  <h3>Style of your <span data-ai-commander>Sector Commander</span></h3>
+                  <div class="hq-field"><span>It plays</span>
                     <div class="hq-seg">
                       <button type="button" data-staff-personality="defensive">Defensive</button>
                       <button type="button" data-staff-personality="balanced">Balanced</button>
