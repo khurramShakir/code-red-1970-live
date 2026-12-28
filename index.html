@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-CNpeFX9j.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CANHVGGj.css">
+    <script type="module" crossorigin src="./assets/index-BkAJc-RA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D7hFEetL.css">
   </head>
   <body>
     <div id="app">
@@ -961,6 +961,7 @@
                   <button type="button" role="tab" data-hq-part="battle">Battle plans</button>
                 </div>
                 <div id="hq-battle" class="hq-battle">
+                  <div id="bp-last" class="bp-last hidden"></div>
                   <div id="bp-cards" class="bp-cards"></div>
                   <figure class="hq-map bp-map"><canvas id="bp-map"></canvas><figcaption id="bp-hint"></figcaption></figure>
                   <div class="bp-side"><div id="bp-side"></div><button id="bp-go" type="button" class="hq-primary"></button><p id="bp-note" class="hq-note"></p></div>
@@ -1023,6 +1024,7 @@
                 <div class="hq-report-top"><div id="hq-summary"></div>
                   <figure class="hq-chart"><h3>Value destroyed and lost</h3><div id="hq-chart"></div></figure></div>
                 <div class="hq-seg hq-lists" aria-label="What to list">
+                  <button type="button" data-hq-list="plans">Battle plans</button>
                   <button type="button" data-hq-list="built">What we built</button>
                   <button type="button" data-hq-list="lost">What we lost</button>
                   <button type="button" data-hq-list="destroyed">What we destroyed</button>
