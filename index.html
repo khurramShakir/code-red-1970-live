@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-C3NPQ0Mt.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-cRHk6wCa.css">
+    <script type="module" crossorigin src="./assets/index-CoysXZWu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DHsBekMe.css">
   </head>
   <body>
     <div id="app">
@@ -176,11 +176,13 @@
                 <div class="syllabus-card"><b>3. Armor &amp; Defenses</b><span>War Factory, outward-facing defenses &amp; combat counters</span></div>
                 <div class="syllabus-card"><b>4. Corps HQ Reserves</b><span>Call Armored or Infantry columns marching from distant safe edge</span></div>
                 <div class="syllabus-card"><b>5. Air Cover &amp; Defense</b><span>Repel a small sparring probe with Stances or fighter Air Cover</span></div>
-                <div class="syllabus-card"><b>6. Combined-Arms Assault</b><span>Formations, Attack-Move, Alliances overview &amp; Final Exercise</span></div>
+                <div class="syllabus-card"><b>6. Strategic Command</b><span>Set the goal and let your <span data-ai-commander>Sector Commander</span> run the base and lead the troops</span></div>
+                <div class="syllabus-card"><b>7. Battle Plans</b><span>Send a group on one mission, with its chance, risk and limits</span></div>
+                <div class="syllabus-card"><b>8. Final Assault</b><span>Launch Offensive or your own Attack-Move against the enemy HQ</span></div>
               </div>
 
               <div class="menu-action-bar">
-                <span class="menu-launch-summary">🎓 6 Interactive Lessons • Calm Sparring AI • ⭐ Corps HQ Ready</span>
+                <span class="menu-launch-summary">🎓 8 Interactive Lessons • Calm Sparring AI • ⭐ Corps HQ Ready</span>
                 <button id="btn-start-training" class="primary-btn menu-launch-btn training-launch-btn">🎓 LAUNCH GUIDED TRAINING</button>
               </div>
             </div>
@@ -909,7 +911,7 @@
           <!-- Guided Training Coach Card (Only shown in Training Mode!) -->
           <div id="training-coach" class="training-coach hidden">
             <div class="tc-header">
-              <span id="tc-badge" class="tc-badge">🎓 LESSON 1 / 6</span>
+              <span id="tc-badge" class="tc-badge">🎓 LESSON 1 / 8</span>
               <div class="tc-actions">
                 <button id="btn-tc-skip" class="tc-mini-btn" title="Skip to next lesson">SKIP →</button>
                 <button id="btn-tc-dismiss" class="tc-mini-btn" title="Hide coach and practice freely">FREE PLAY</button>
@@ -936,6 +938,8 @@
               </div>
               <button id="btn-close-cheats" type="button" aria-label="Close (F8)" title="Back to the battle (F8)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
             </div>
+            <!-- Training only: the next tap, because this screen covers the coach card -->
+            <div id="hq-coach" class="hq-coach hidden" role="status"><b id="hq-coach-badge"></b><span id="hq-coach-text"></span></div>
             <div id="hq-status" class="hq-status">
               <div class="hq-credits"><span>Credits</span><b id="hq-credits"></b></div>
               <button type="button" id="hq-level-now" title="Change your level of command"></button>
