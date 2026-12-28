@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-Cf8BZw13.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BpCZa_FK.css">
+    <script type="module" crossorigin src="./assets/index-ByNiWbPr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C7i_zvPA.css">
   </head>
   <body>
     <div id="app">
@@ -841,7 +841,12 @@
           </div>
 
           <!-- Toast / Radio Ticker -->
-          <div id="radio-feed"></div>
+          <div id="radio-feed" aria-live="polite"></div>
+          <button id="btn-news" class="news-btn" type="button" aria-expanded="false" aria-controls="news-panel" title="Everything that was reported in this battle">News</button>
+          <div id="news-panel" class="news-panel hidden" role="dialog" aria-label="News">
+            <div class="dip-header"><span>NEWS</span><button id="btn-news-close" class="hud-btn" type="button" aria-label="Close">✕</button></div>
+            <div id="news-list" class="news-list"></div>
+          </div>
 
           <!-- Animated Commander Radio Portrait Alert (Scripted Mid-Mission Events!) -->
           <div id="commander-alert" class="commander-alert hidden"></div>
