@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-BKt_wkOw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BA1U_kDZ.css">
+    <script type="module" crossorigin src="./assets/index-eyOvk62V.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6LHIBhSN.css">
   </head>
   <body>
     <div id="app">
@@ -458,9 +458,9 @@
                   <div class="config-row config-row-4 diplomacy-cfg-row">
                     <div class="config-group">
                       <label>COMMANDER MODE</label>
-                      <select id="mp-commander-select" title="Every player may use a staff (at Normal level) and Strategic Command">
+                      <select id="mp-commander-select" title="Every player may use an AI commander (at Normal level) and Strategic Command">
                         <option value="off" selected>OFF — Classic</option>
-                        <option value="on">ON — Staff &amp; Orders for All</option>
+                        <option value="on">ON — AI Commander for All</option>
                       </select>
                     </div>
                     <div class="config-group">
@@ -694,7 +694,7 @@
               <span id="hud-net-pill" class="net-pill hidden" title="Online Lockstep Network Status">🌐 ----</span>
               <span id="hud-peace-pill" class="peace-pill hidden" title="Safe base-building time before first AI attack wave">🕊️ 03:00</span>
               <span id="hud-timer" class="mono-pill">00:00</span>
-              <button id="hud-staff-pill" class="hud-staff-pill hidden" title="Strategic Command: your staff leads the base and the troops. Click to give orders">● STRATEGIC</button>
+              <button id="hud-staff-pill" class="hud-staff-pill hidden" title="Strategic Command: the AI runs the base and leads the troops. Click to give orders">● STRATEGIC</button>
               <button id="btn-speed-toggle" class="hud-btn speed-btn" title="Cycle Game Speed ([ / ] hotkeys)">0.8×</button>
               <button id="btn-diplomacy" class="hud-btn diplomacy-btn hidden" title="Diplomacy &amp; Alliances (Propose, Tribute, Revoke)">🤝 ALLY</button>
               <button id="btn-cheat-toggle" class="hud-btn cheat-btn" title="Corps HQ: Strategic Command and Rear Support (F8)">⭐ CORPS</button>
@@ -716,15 +716,15 @@
 
             <div id="hud-staff-section" class="hud-pop-section">
               <div class="hud-pop-section-head">
-                <span class="hud-pop-section-label" style="margin-bottom:0;">YOUR COMMAND</span>
-                <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all units you ordered yourself back to your staff">Release Locked</button>
+                <span class="hud-pop-section-label" style="margin-bottom:0;"><span data-ai-commander>Sector Commander</span> (AI) runs</span>
+                <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all units you ordered yourself back to the AI">Release Locked</button>
               </div>
               <div class="input-seg-group staff-scope-group">
-                <button type="button" class="input-seg-btn active" data-staff-scope="off">Tactical</button>
-                <button type="button" class="input-seg-btn" data-staff-scope="economy">Base &amp; Econ</button>
-                <button type="button" class="input-seg-btn" data-staff-scope="full">Strategic</button>
+                <button type="button" class="input-seg-btn active" data-staff-scope="off"><b>Nothing</b><small>Tactical Command</small></button>
+                <button type="button" class="input-seg-btn" data-staff-scope="economy"><b>Base &amp; economy</b><small>You lead the troops</small></button>
+                <button type="button" class="input-seg-btn" data-staff-scope="full"><b>Everything</b><small>Strategic Command</small></button>
               </div>
-              <div id="hud-staff-scope-desc" class="staff-scope-desc">Tactical Command: you order everything yourself.</div>
+              <div id="hud-staff-scope-desc" class="staff-scope-desc">Tactical Command: you run the base and lead the troops. </div>
             </div>
 
             <div id="hud-assistant-section" class="hud-pop-section">
@@ -766,7 +766,7 @@
             <button id="btn-save-match" class="game-menu-item" title="Save Match Progress to Browser">💾 Save Match</button>
             <button id="btn-transcript" class="game-menu-item" title="Open Strategic Battle Transcript &amp; LLM Reasoning Log">📜 Battle Log</button>
             <button id="btn-hand-to-ai" class="game-menu-item hand-ai-btn hidden" title="Hand your army over to an AI General and watch. Online it always plays at fair Normal level">🤖 Spectate (AI Takeover)</button>
-            <button id="btn-staff-autopilot" class="game-menu-item staff-btn" title="Toggle Tactical Staff Auto-Micro for your base">🎖️ Staff Autopilot</button>
+            <button id="btn-staff-autopilot" class="game-menu-item staff-btn" title="Change what the AI runs for you">🎖️ <span data-ai-commander>Sector Commander</span></button>
             <div class="game-menu-divider"></div>
             <button id="btn-menu" class="game-menu-item danger" title="Stop current battle and return to Main Menu">✕ End Match &amp; Exit</button>
           </div>
@@ -933,7 +933,7 @@
                 </div>
                 <div id="hq-standing-order" class="hq-orders hidden">
                 <div class="hq-give">
-                  <h3>Orders to your staff</h3>
+                  <h3>Orders to your <span data-ai-commander>Sector Commander</span></h3>
                   <div class="sc-directives">
                   <button type="button" data-directive="improve_intel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/></svg><b>Improve Intelligence</b><span>Scouts and Recon Planes</span></button>
                   <button type="button" data-directive="fortify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><b>Fortify Defenses</b><span>More and better guns</span></button>
@@ -960,17 +960,18 @@
                 </div>
                 <div class="hq-plan">
                   <div class="hq-section-head"><h3 id="sc-plan-title"></h3><span id="sc-plan-time"></span></div>
-                  <p id="sc-plan-empty" class="hq-empty">No standing order. Pick one to see the steps your staff would take.</p>
+                  <p id="sc-plan-empty" class="hq-empty">No standing order. Pick one to see the steps your <span data-ai-commander>Sector Commander</span> would take.</p>
                   <div id="sc-plan"></div>
                   <p id="sc-earlier" class="hq-note"></p>
-                  <h3>How your staff works</h3>
-                  <div class="hq-field"><span>You lead by</span>
-                    <div class="hq-seg">
-                      <button type="button" data-staff-scope="off">Tactical</button>
-                      <button type="button" data-staff-scope="economy">Base &amp; Econ</button>
-                      <button type="button" data-staff-scope="full">Strategic</button>
+                  <h3>Your <span data-ai-commander>Sector Commander</span> (AI)</h3>
+                  <div class="hq-field"><span>Runs</span>
+                    <div class="hq-seg hq-scope">
+                      <button type="button" data-staff-scope="off"><b>Nothing</b><small>Tactical Command</small></button>
+                      <button type="button" data-staff-scope="economy"><b>Base &amp; economy</b><small>You lead the troops</small></button>
+                      <button type="button" data-staff-scope="full"><b>Everything</b><small>Strategic Command</small></button>
                     </div></div>
-                  <div class="hq-field"><span>Its style</span>
+                  <p id="sc-scope-about" class="hq-note"></p>
+                  <div class="hq-field"><span>Style</span>
                     <div class="hq-seg">
                       <button type="button" data-staff-personality="defensive">Defensive</button>
                       <button type="button" data-staff-personality="balanced">Balanced</button>
