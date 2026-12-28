@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-DuE4v9rS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BpB-wMrA.css">
+    <script type="module" crossorigin src="./assets/index-DZV43H1E.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CZscXAw-.css">
   </head>
   <body>
     <div id="app">
@@ -33,31 +33,34 @@
             </div>
           </div>
 
-          <div class="menu-header">
-            <div class="engine-switcher" title="Compare HTML5 2D Canvas vs PixiJS v8 WebGL/WebGPU side-by-side!">
-              <span class="engine-lbl">ENGINE:</span>
-              <button class="engine-btn" data-engine="canvas">HTML5 2D</button>
-              <button class="engine-btn active" data-engine="pixi">PixiJS WebGL</button>
-              <button id="btn-hd-packs" class="hd-packs-open-btn" title="Download truly unique High-Definition photorealistic structures per country (cached offline!)">⬇ HD PACKS</button>
-              <button id="btn-open-replay" class="hd-packs-open-btn" title="Watch last recorded battle or load a .cr1970.json Replay file">📼 REPLAYS</button>
-              <input id="replay-file-input" type="file" accept=".json" class="hidden" />
+          <header class="cp-head">
+            <div class="cp-top">
+              <div class="cp-brand">
+                <h1>CODE RED: <span>1970</span></h1>
+                <p>South Asia Theater, 1965–1975</p>
+              </div>
+              <div class="cp-tools">
+                <div class="cp-options">
+                  <div class="cp-engine" role="group" aria-label="Drawing mode">
+                    <span>Drawing</span>
+                    <button data-engine="pixi" class="active" title="Fast drawing with the graphics chip">WebGL</button>
+                    <button data-engine="canvas" title="Plain drawing for older devices">Canvas</button>
+                  </div>
+                  <button id="btn-hd-packs" title="Detailed building pictures for each country, kept on this device">HD packs</button>
+                  <button id="btn-open-replay" title="Watch a recorded battle or load a replay file">Replays</button>
+                  <input id="replay-file-input" type="file" accept=".json" class="hidden" />
+                </div>
+                <button id="btn-install-pwa" title="Install Code Red: 1970 as an app on Android, iPad, Windows PC or Chromebook">Install app</button>
+                <button id="btn-menu-music" title="Switch the music on or off">Music on</button>
+                <button id="btn-menu-fullscreen" title="Fullscreen on or off">Fullscreen</button>
+                <button id="btn-menu-options" aria-expanded="false">Options</button>
+                <button id="btn-exit-app" class="hidden" title="Leave the app or fullscreen">Exit</button>
+              </div>
             </div>
-            <div class="corner-action-btns">
-              <button id="btn-install-pwa" class="install-pwa-btn" title="Install Code Red: 1970 as an app on Android, iPad, Windows PC or Chromebook">📲 INSTALL APP</button>
-              <button id="btn-menu-music" class="menu-music-btn" title="Switch the music on or off">🎵 MUSIC ON</button>
-              <button id="btn-menu-fullscreen" class="fullscreen-corner-btn" title="Toggle Fullscreen">⛶ FULLSCREEN</button>
-              <button id="btn-exit-app" class="exit-app-btn hidden" title="Exit App / Fullscreen">✕ EXIT</button>
-            </div>
-            <div class="title-badge">TACTICAL REAL-TIME STRATEGY // 1965–1975</div>
-            <h1>CODE RED: <span class="accent">1970</span></h1>
-            <p class="subtitle">SOUTH ASIA THEATER — TACTICAL COMMAND</p>
-            <!-- Global Main Country Selector (Pick ANY Country as Your Lead Nation!) -->
-            <div class="main-nation-bar">
-              <span class="nation-bar-lbl">MAIN COUNTRY:</span>
-              <div id="main-nation-picker" class="main-nation-pills"></div>
-            </div>
-            <div id="main-nation-doctrine" class="nation-doctrine-strip"></div>
-          </div>
+            <div id="main-nation-picker" class="cp-tiles" role="group" aria-label="Main country"></div>
+            <button id="btn-country-details" class="cp-more" aria-expanded="false" aria-controls="main-nation-doctrine"></button>
+            <div id="main-nation-doctrine" class="cp-facts"></div>
+          </header>
 
           <div class="menu-tabs">
             <button class="tab-btn active" data-menu-tab="campaign">CAMPAIGN<span class="tab-extra"> (9 MISSIONS)</span></button>
