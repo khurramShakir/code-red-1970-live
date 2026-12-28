@@ -13,10 +13,53 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-BpVUNMoa.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B-_sylcp.css">
+    <!-- The loading screen must show before the style sheet and the code arrive, so its styles are here -->
+    <style>
+      html, body { background: #0b0f17; }
+      #loading-screen {
+        position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        box-sizing: border-box; padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left));
+        background: #0b0f17; color: #eef2f7; text-align: center;
+        font: 500 17px/1.4 'Barlow Condensed', 'Arial Narrow', 'Segoe UI', system-ui, sans-serif;
+      }
+      #loading-screen.leaving { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s, visibility 0s 0.25s; }
+      #loading-title { margin: 0; font-weight: 600; font-size: clamp(30px, 7vmin, 60px); line-height: 1.1; letter-spacing: 0.5px; }
+      #loading-title span { color: #ef4444; }
+      #loading-detail { margin: 8px 0 0; color: #b7c3d3; }
+      #loading-bar { width: min(420px, 100%); height: 6px; margin: 32px 0 12px; overflow: hidden; background: #2b384b; }
+      #loading-fill { height: 100%; background: #f59e0b; transform: scaleX(0); transform-origin: left; transition: transform 0.15s linear; }
+      #loading-label { margin: 0; color: #b7c3d3; font-variant-numeric: tabular-nums; }
+      #loading-skip {
+        min-height: 44px; margin-top: 20px; padding: 8px 20px; border: 1px solid #64748b; border-radius: 4px;
+        background: #1c2739; color: #eef2f7; font: inherit; cursor: pointer;
+      }
+      #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
+      #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DZL9IkIw.js"></script>
+    
   </head>
   <body>
+    <div id="loading-screen">
+      <h1 id="loading-title">CODE RED: <span>1970</span></h1>
+      <p id="loading-detail">South Asia Theater, 1965–1975</p>
+      <div id="loading-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="loading-fill"></div></div>
+      <p id="loading-label">Loading the game</p>
+      <button id="loading-skip" class="hidden"></button>
+    </div>
+    <script>
+      // Only for the time before the game's own code runs (src/ui/loadingScreen.ts then takes over)
+      window.addEventListener('error', function (e) {
+        var el = e.target;
+        if (!el || el === window || el.tagName !== 'SCRIPT') return;
+        document.getElementById('loading-label').textContent = 'The game could not be loaded. Please check your connection.';
+        var again = document.getElementById('loading-skip');
+        again.textContent = 'Try again';
+        again.className = '';
+        again.onclick = function () { location.reload(); };
+      }, true);
+    </script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-_sylcp.css">
     <div id="app">
       <!-- Main Menu / Campaign Select Overlay -->
       <div id="menu-overlay" class="overlay">
