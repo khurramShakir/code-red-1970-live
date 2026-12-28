@@ -36,7 +36,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DR9nn6LU.js"></script>
+    <script type="module" crossorigin src="./assets/index-D4N_xB3N.js"></script>
     
   </head>
   <body>
@@ -59,8 +59,23 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BfOBDDaw.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bo7Et9aW.css">
     <div id="app">
+      <!-- Symbols of the bars, drawn in the color of the text -->
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/><path d="M19.3 13.6l1.9 1.5-1.9 3.3-2.3-.9a7.6 7.6 0 0 1-2.2 1.3l-.4 2.4h-3.8l-.4-2.4A7.6 7.6 0 0 1 8 17.5l-2.3.9-1.9-3.3 1.9-1.5a7.7 7.7 0 0 1 0-2.6L3.8 9.5l1.9-3.3 2.3.9a7.6 7.6 0 0 1 2.2-1.3l.4-2.4h3.8l.4 2.4a7.6 7.6 0 0 1 2.2 1.3l2.3-.9 1.9 3.3-1.9 1.5a7.7 7.7 0 0 1 0 2.6z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+        <symbol id="i-allies" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M2.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 5.6a3.2 3.2 0 0 1 0 5.9M17.5 14.4c2.4.7 4 2.6 4 5.1"/></symbol>
+        <symbol id="i-replay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/></symbol>
+        <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M4.5 19.5h15"/></symbol>
+        <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+        <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      </svg>
       <!-- Main Menu / Campaign Select Overlay -->
       <div id="menu-overlay" class="overlay">
         <div class="menu-panel">
@@ -92,27 +107,11 @@
                 <p>South Asia Theater, 1965–1975</p>
               </div>
               <div class="cp-tools">
-                <div class="cp-options">
-                  <div class="cp-engine" role="group" aria-label="Drawing mode">
-                    <span>Drawing</span>
-                    <button data-engine="pixi" class="active" title="Fast drawing with the graphics chip">WebGL</button>
-                    <button data-engine="canvas" title="Plain drawing for older devices">Canvas</button>
-                  </div>
-                  <div class="cp-engine" role="group" aria-label="Graphics">
-                    <span>Graphics</span>
-                    <button data-graphics="auto" title="The game chooses for this device">Auto</button>
-                    <button data-graphics="light" title="Lower resolution, needs less memory">Light</button>
-                    <button data-graphics="standard" title="Full quality">Standard</button>
-                  </div>
-                  <button id="btn-hd-packs" title="Detailed building pictures for each country, kept on this device">HD packs</button>
-                  <button id="btn-open-replay" title="Watch a recorded battle or load a replay file">Replays</button>
-                  <input id="replay-file-input" type="file" accept=".json" class="hidden" />
-                </div>
                 <button id="btn-update-game" class="hidden" title="A newer version of the game is ready. This loads it">Update</button>
                 <button id="btn-install-pwa" title="Install Code Red: 1970 as an app on Android, iPad, Windows PC or Chromebook">Install app</button>
-                <button id="btn-menu-music" title="Switch the music on or off">Music on</button>
-                <button id="btn-menu-fullscreen" title="Fullscreen on or off">Fullscreen</button>
-                <button id="btn-menu-options" aria-expanded="false">Options</button>
+                <button id="btn-open-replay" title="Watch a recorded battle or load a replay file" aria-label="Replays"><svg class="ico" aria-hidden="true"><use href="#i-replay" /></svg><span>Replays</span></button>
+                <input id="replay-file-input" type="file" accept=".json" class="hidden" />
+                <button id="btn-menu-settings" title="Graphics, sound and controls"><svg class="ico" aria-hidden="true"><use href="#i-gear" /></svg>Settings</button>
                 <button id="btn-exit-app" class="hidden" title="Leave the app or fullscreen">Exit</button>
               </div>
             </div>
@@ -603,13 +602,7 @@
           </div>
 
           <div id="menu-tab-controls" class="menu-tab-content">
-            <div class="input-prefs-section">
-              <div class="input-prefs-header">
-                <h3>NAVIGATION CONTROLS</h3>
-                <span class="input-prefs-sub">Also available anytime mid-battle via <b>⚙</b> in the top bar.</span>
-              </div>
-              <div id="menu-input-prefs-host"></div>
-            </div>
+            <button id="btn-controls-settings" class="controls-settings-link" type="button"><svg class="ico" aria-hidden="true"><use href="#i-gear" /></svg>Change the controls in Settings</button>
             <div class="controls-grid">
               <div class="ctrl-box">
                 <h3>BATTLEFIELD CONTROLS</h3>
@@ -633,7 +626,7 @@
                   <li><b>Home Ground</b> Troops within 8 tiles of their own buildings have cover and take 45% less damage. Attack a base with more than it has, or lure its troops out.</li>
                   <li><b>Harvesters</b> Only selected when clicked alone — box-selecting your army never pulls Harvesters into battle.</li>
                   <li><b>Combat Engineer</b> Yellow hard-hat specialist repairs damaged buildings and captures neutral Oil Derricks.</li>
-                  <li><b>Alliances &amp; Co-Op AI</b> Open <b>🤝 ALLY</b> to propose treaties, ping <b>⚔️ Attack / 🛡️ Defend / 💰 Funds</b>, or click any AI ally squad to <b>🎮 Borrow</b>.</li>
+                  <li><b>Alliances &amp; Co-Op AI</b> Open <b>Allies</b> in the top bar to propose treaties, ping <b>⚔️ Attack / 🛡️ Defend / 💰 Funds</b>, or click any AI ally squad to <b>🎮 Borrow</b>.</li>
                   <li><b>Human Ally Lend</b> Select your combat squad → <b>📤 LEND TO [ALLY]</b> for zero-tug-of-war delegation (<b>↩ RECALL</b> anytime).</li>
                   <li><b>⭐ Corps HQ [F8 / `]</b> Single-player Rear Command (War Funds, Air Cover, marching Reserve Columns) — <b>always disabled Online</b>.</li>
                 </ul>
@@ -642,6 +635,115 @@
           </div>
         </div>
       </div>
+
+      <!-- Settings: the same panel in the main menu and in battle (src/ui/settings.ts) -->
+      <div id="settings-backdrop" class="settings-backdrop hidden"></div>
+      <section id="input-nav-popover" class="settings hidden" role="dialog" aria-label="Settings">
+        <header class="settings-head">
+          <h2>Settings</h2>
+          <button id="btn-input-nav-close" type="button" title="Close" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close" /></svg></button>
+        </header>
+        <div class="settings-tabs" role="tablist">
+          <button type="button" role="tab" data-settings-tab="graphics">Graphics</button>
+          <button type="button" role="tab" data-settings-tab="sound">Sound</button>
+          <button type="button" role="tab" data-settings-tab="controls">Controls</button>
+          <button type="button" role="tab" data-settings-tab="command" class="only-battle">Command</button>
+        </div>
+
+        <div class="settings-page" data-settings-page="graphics">
+          <div class="set-row">
+            <div class="set-text"><b>Quality</b><span data-graphics-note></span></div>
+            <div class="input-seg-group">
+              <button type="button" class="input-seg-btn" data-graphics="auto">Auto</button>
+              <button type="button" class="input-seg-btn" data-graphics="light">Light</button>
+              <button type="button" class="input-seg-btn" data-graphics="standard">Standard</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-text"><b>Drawing</b><span>WebGL uses the graphics chip. Canvas is for old devices.</span></div>
+            <div class="input-seg-group">
+              <button type="button" class="input-seg-btn active" data-engine="pixi">WebGL</button>
+              <button type="button" class="input-seg-btn" data-engine="canvas">Canvas</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-text"><b>Water and plants</b><span id="scenery-about"></span></div>
+            <div class="input-seg-group">
+              <button type="button" class="input-seg-btn" data-scenery="auto">Auto</button>
+              <button type="button" class="input-seg-btn" data-scenery="full">Full</button>
+              <button type="button" class="input-seg-btn" data-scenery="still">Simple</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-text"><b>Detailed buildings</b><span id="hd-packs-about"></span></div>
+            <button id="btn-hd-packs" type="button" class="set-btn">Manage</button>
+          </div>
+          <div class="set-row only-battle">
+            <div class="set-text"><b>Zoom</b></div>
+            <div class="set-zoom">
+              <button id="btn-zoom-out" type="button" class="set-btn" aria-label="Zoom out">−</button>
+              <button id="hud-zoom-label" type="button" title="Back to 175%">175%</button>
+              <button id="btn-zoom-in" type="button" class="set-btn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div class="set-row" id="fullscreen-row">
+            <div class="set-text"><b>Full screen</b></div>
+            <button id="btn-fullscreen" type="button" class="set-btn">Turn on</button>
+          </div>
+          <div class="set-row only-battle">
+            <div class="set-text"><b>Show speed</b><span>Pictures per second and other measurements (F9)</span></div>
+            <button id="btn-perf-toggle" type="button" class="set-switch" role="switch" aria-checked="false" aria-label="Show speed"><i></i></button>
+          </div>
+        </div>
+
+        <div class="settings-page" data-settings-page="sound">
+          <div class="set-row"><div class="set-text"><b>Music</b></div><button id="btn-music-toggle" type="button" class="set-switch" role="switch" aria-checked="true" aria-label="Music"><i></i></button></div>
+          <div class="set-row"><div class="set-text"><b>Sound effects</b><span>Weapons, engines and buttons</span></div><button id="btn-sfx-toggle" type="button" class="set-switch" role="switch" aria-checked="true" aria-label="Sound effects"><i></i></button></div>
+          <div class="set-row"><div class="set-text"><b>Voice</b><span>Spoken reports from the battle</span></div><button id="btn-voice-toggle" type="button" class="set-switch" role="switch" aria-checked="true" aria-label="Voice"><i></i></button></div>
+        </div>
+
+        <div class="settings-page" data-settings-page="controls">
+          <ul class="set-touch">
+            <li><b>Move the map</b> Drag with one finger</li>
+            <li><b>Zoom</b> Pinch with two fingers</li>
+            <li><b>Select</b> Tap a unit or building</li>
+            <li><b>Select a group</b> Tap BOX, then drag</li>
+            <li><b>Send or attack</b> Select, then tap the place or the enemy</li>
+          </ul>
+          <details id="set-mouse">
+            <summary>Mouse and trackpad</summary>
+            <div id="input-nav-popover-body"></div>
+          </details>
+        </div>
+
+        <div class="settings-page" data-settings-page="command">
+          <div id="hud-staff-section">
+            <div class="set-label">
+              <b>Your level of command</b>
+              <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all units you ordered yourself back to the AI">Release Locked</button>
+            </div>
+            <div class="input-seg-group staff-scope-group two">
+              <button type="button" class="input-seg-btn active" data-command-level="tactical"><b>Tactical</b><small>You lead the troops</small></button>
+              <button type="button" class="input-seg-btn" data-command-level="strategic"><b>Strategic</b><small>You give the orders</small></button>
+            </div>
+            <div class="set-label"><b><span data-ai-commander>Sector Commander</span> (AI) does</b></div>
+            <div class="input-seg-group staff-scope-group two" data-level-part="tactical">
+              <button type="button" class="input-seg-btn" data-staff-scope="economy">Base &amp; Econ</button>
+              <button type="button" class="input-seg-btn active" data-staff-scope="off">None</button>
+            </div>
+            <div class="staff-scope-both hidden" data-level-part="strategic">Tactical and Base &amp; Econ</div>
+            <p id="hud-staff-scope-desc" class="set-about">Tactical Command: you run the base and lead the troops.</p>
+          </div>
+          <div id="hud-assistant-section">
+            <div class="set-label"><b>Outside AI assistant</b></div>
+            <div class="input-seg-group staff-scope-group two">
+              <button type="button" class="input-seg-btn active" data-assistant="off">Off</button>
+              <button type="button" class="input-seg-btn" data-assistant="on">On</button>
+            </div>
+            <p id="hud-assistant-status" class="set-about" role="status"></p>
+          </div>
+        </div>
+      </section>
 
       <!-- Host Launch Confirmation Modal (Start Immediately / 60s Countdown / Cancel) -->
       <div id="mp-launch-modal" class="overlay hidden" style="z-index:83;">
@@ -762,111 +864,43 @@
           <!-- Top Mission Bar -->
           <div id="top-bar">
             <div class="top-left">
-              <span id="hud-mission-name" class="mission-title">MISSION</span>
-              <span id="hud-faction-badge" class="faction-badge">FACTION</span>
+              <span id="hud-faction-badge" class="bar-side"></span>
+              <span id="hud-mission-name" class="mission-title">Mission</span>
               <span id="hud-objective" class="objective-text">Objective</span>
             </div>
-            <!-- Compact Live Resource Pill (shown on Mobile & Tablet touch screens, hidden on Desktop) -->
+            <!-- Credits and power, where the build menu is not always open (phones and upright tablets) -->
             <div id="mobile-res-pill" class="mobile-res-pill">
               <img id="mobile-flag" class="mobile-flag-img" alt="" />
               <span id="mobile-credits" class="mobile-credits-txt">$0</span>
               <span id="mobile-power" class="mobile-power-txt">⚡0/0</span>
             </div>
+            <div class="bar-time">
+              <span id="hud-timer" title="Time since the battle began">00:00</span>
+              <span id="hud-peace-pill" class="peace-pill hidden"><span id="hud-peace-name"></span> <b id="hud-peace-left"></b></span>
+            </div>
             <div class="top-right">
-              <span id="hud-net-pill" class="net-pill hidden" title="Online Lockstep Network Status">🌐 ----</span>
-              <span id="hud-peace-pill" class="peace-pill hidden" title="Safe base-building time before first AI attack wave">🕊️ 03:00</span>
-              <span id="hud-timer" class="mono-pill">00:00</span>
-              <button id="hud-staff-pill" class="hud-staff-pill hidden" title="Strategic Command: the AI runs the base and leads the troops. Click to give orders">● STRATEGIC</button>
-              <button id="btn-speed-toggle" class="hud-btn speed-btn" title="Cycle Game Speed ([ / ] hotkeys)">0.8×</button>
-              <button id="btn-diplomacy" class="hud-btn diplomacy-btn hidden" title="Diplomacy &amp; Alliances (Propose, Tribute, Revoke)">🤝 ALLY</button>
-              <button id="btn-cheat-toggle" class="hud-btn cheat-btn" title="Corps HQ: Strategic Command and Rear Support (F8)">⭐ CORPS</button>
-              <button id="btn-input-nav" class="hud-btn nav-prefs-btn" title="Settings &amp; Navigation Controls">⚙</button>
-              <button id="btn-pause" class="hud-btn" title="Tactical Pause — issue orders while paused! (P)">PAUSE</button>
-              <button id="btn-game-menu-toggle" class="hud-btn danger-btn" title="Game Menu (Save, Log, AI, Main Menu)">MENU ▾</button>
-              <button id="btn-mobile-sidebar" class="hud-btn mobile-only-btn" title="Toggle Build Menu">BUILD</button>
+              <span id="hud-net-pill" class="net-pill hidden" title="Connection to the online match"><i></i><span id="hud-net-room"></span><span id="hud-net-state"></span></span>
+              <button id="hud-staff-pill" class="hud-staff-pill hidden" title="Strategic Command: the AI runs the base and leads the troops. Click to give orders"></button>
+              <button id="btn-speed-toggle" class="bar-btn speed-btn" title="Game speed ([ and ] keys)">0.8×</button>
+              <button id="btn-diplomacy" class="bar-btn diplomacy-btn hidden" title="Allies: offer an alliance, send money, end a treaty" aria-label="Allies"><svg class="ico" aria-hidden="true"><use href="#i-allies" /></svg><span class="bar-word">Allies</span><b id="ally-offers" class="bar-count hidden"></b></button>
+              <button id="btn-cheat-toggle" class="bar-btn cheat-btn" title="Corps HQ: Strategic Command and Rear Support (F8)" aria-label="Corps HQ"><svg class="ico" aria-hidden="true"><use href="#i-star" /></svg><span class="bar-word">Corps HQ</span></button>
+              <span class="bar-line"></span>
+              <button id="btn-input-nav" class="bar-btn" title="Settings: graphics, sound, controls" aria-label="Settings"><svg class="ico" aria-hidden="true"><use href="#i-gear" /></svg></button>
+              <button id="btn-pause" class="bar-btn" title="Pause. You can still give orders (P)" aria-label="Pause"><svg class="ico when-running" aria-hidden="true"><use href="#i-pause" /></svg><svg class="ico when-paused" aria-hidden="true"><use href="#i-play" /></svg><b id="pauses-left" class="bar-count hidden"></b></button>
+              <button id="btn-game-menu-toggle" class="bar-btn" title="Menu: save, battle log, leave" aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu" /></svg></button>
             </div>
           </div>
 
-          <!-- Live In-Game Settings Popover (Navigation Controls, Audio, View) -->
-          <div id="input-nav-popover" class="input-nav-popover hidden">
-            <div class="input-nav-pop-head">
-              <div class="input-nav-pop-title">SETTINGS</div>
-              <button id="btn-input-nav-close" class="hud-btn" title="Close">✕</button>
-            </div>
-            <div class="hud-pop-section-label">NAVIGATION CONTROLS</div>
-            <div id="input-nav-popover-body"></div>
-
-            <div id="hud-staff-section" class="hud-pop-section">
-              <div class="hud-pop-section-head">
-                <span class="hud-pop-section-label" style="margin-bottom:0;">Your level of command</span>
-                <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all units you ordered yourself back to the AI">Release Locked</button>
-              </div>
-              <div class="input-seg-group staff-scope-group two">
-                <button type="button" class="input-seg-btn active" data-command-level="tactical"><b>Tactical</b><small>You lead the troops</small></button>
-                <button type="button" class="input-seg-btn" data-command-level="strategic"><b>Strategic</b><small>You give the orders</small></button>
-              </div>
-              <div class="staff-scope-label"><span data-ai-commander>Sector Commander</span> (AI) does</div>
-              <div class="input-seg-group staff-scope-group two" data-level-part="tactical">
-                <button type="button" class="input-seg-btn" data-staff-scope="economy">Base &amp; Econ</button>
-                <button type="button" class="input-seg-btn active" data-staff-scope="off">None</button>
-              </div>
-              <div class="staff-scope-both hidden" data-level-part="strategic">Tactical and Base &amp; Econ</div>
-              <div id="hud-staff-scope-desc" class="staff-scope-desc">Tactical Command: you run the base and lead the troops.</div>
-            </div>
-
-            <div id="hud-assistant-section" class="hud-pop-section">
-              <div class="hud-pop-section-label">OUTSIDE AI ASSISTANT</div>
-              <div class="input-seg-group staff-scope-group assistant-group">
-                <button type="button" class="input-seg-btn active" data-assistant="off">Off</button>
-                <button type="button" class="input-seg-btn" data-assistant="on">On</button>
-              </div>
-              <div id="hud-assistant-status" class="staff-scope-desc" role="status"></div>
-            </div>
-
-            <div class="hud-pop-section">
-              <div class="hud-pop-section-label">AUDIO</div>
-              <div class="hud-pop-audio-row">
-                <button id="btn-music-toggle" class="hud-btn" title="Switch the music on or off">🎵 ON</button>
-                <button id="btn-sfx-toggle" class="hud-btn" title="Toggle Sound Effects">🔊 SFX</button>
-                <button id="btn-voice-toggle" class="hud-btn" title="Toggle Commander Voice">🎙️ EVA</button>
-              </div>
-            </div>
-
-            <div class="hud-pop-section">
-              <div class="hud-pop-section-label">GRAPHICS</div>
-              <div class="input-seg-group staff-scope-group">
-                <button type="button" class="input-seg-btn" data-graphics="auto">Auto</button>
-                <button type="button" class="input-seg-btn" data-graphics="light">Light</button>
-                <button type="button" class="input-seg-btn" data-graphics="standard">Standard</button>
-              </div>
-              <div class="staff-scope-desc" data-graphics-note></div>
-            </div>
-
-            <div class="hud-pop-section">
-              <div class="hud-pop-section-label">VIEW</div>
-              <div class="hud-pop-view-row">
-                <div class="zoom-group" title="Zoom Battlefield (Mouse Wheel or +/-)">
-                  <button id="btn-zoom-out" class="hud-btn">−</button>
-                  <span id="hud-zoom-label" class="zoom-label">175%</span>
-                  <button id="btn-zoom-in" class="hud-btn">+</button>
-                </div>
-                <button id="btn-hud-fullscreen" class="hud-btn" title="Toggle Fullscreen">⛶ Fullscreen</button>
-                <button id="btn-scenery" class="hud-btn"></button>
-                <button id="btn-perf-toggle" class="hud-btn" title="Toggle FPS / Engine Benchmark Overlay (F9)">FPS</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Compact In-Game Menu Dropdown (Save, Battle Log, AI Controls, Main Menu, Exit) -->
+          <!-- Game menu: save, battle log, leave -->
           <div id="game-menu-popover" class="game-menu-popover hidden">
             <div id="game-menu-ceasefire" class="game-menu-note hidden"></div>
-            <button id="btn-open-menu-keep-match" class="game-menu-item primary" title="Open Main Menu while keeping your current battle paused in the background">☰ Main Menu (Keep Match)</button>
-            <button id="btn-save-match" class="game-menu-item" title="Save Match Progress to Browser">💾 Save Match</button>
-            <button id="btn-transcript" class="game-menu-item" title="Open Strategic Battle Transcript &amp; LLM Reasoning Log">📜 Battle Log</button>
-            <button id="btn-hand-to-ai" class="game-menu-item hand-ai-btn hidden" title="Hand your army over to an AI General and watch. Online it always plays at fair Normal level">🤖 Spectate (AI Takeover)</button>
-            <button id="btn-staff-autopilot" class="game-menu-item staff-btn" title="Change what the AI runs for you">🎖️ <span data-ai-commander>Sector Commander</span></button>
+            <button id="btn-save-match" class="game-menu-item" title="Save the battle in this browser"><svg class="ico" aria-hidden="true"><use href="#i-save" /></svg>Save battle</button>
+            <button id="btn-transcript" class="game-menu-item" title="Everything that happened, and why the AI did what it did"><svg class="ico" aria-hidden="true"><use href="#i-log" /></svg>Battle log</button>
+            <button id="btn-staff-autopilot" class="game-menu-item staff-btn" title="Change what the AI runs for you"><svg class="ico" aria-hidden="true"><use href="#i-star" /></svg><span id="staff-autopilot-text"></span></button>
+            <button id="btn-hand-to-ai" class="game-menu-item hidden" title="Hand your army over to an AI General and watch. Online it always plays at fair Normal level"><svg class="ico" aria-hidden="true"><use href="#i-eye" /></svg><span id="hand-to-ai-text">Let the AI play, and watch</span></button>
             <div class="game-menu-divider"></div>
-            <button id="btn-menu" class="game-menu-item danger" title="Stop current battle and return to Main Menu">✕ End Match &amp; Exit</button>
+            <button id="btn-open-menu-keep-match" class="game-menu-item" title="The battle waits, paused"><svg class="ico" aria-hidden="true"><use href="#i-menu" /></svg>Main menu, keep the battle</button>
+            <button id="btn-menu" class="game-menu-item danger" title="Stop this battle and return to the main menu"><svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg>End battle</button>
           </div>
 
           <!-- Tactical Pause Banner (Orders remain active while paused!) -->
@@ -1110,8 +1144,11 @@
                   <button id="btn-sc-send" type="button" class="hq-primary">Send orders</button>
                 </div>
                 <div class="hq-plan">
-                  <figure id="op-map-box" class="hq-map op-map hidden"><canvas id="op-map"></canvas><figcaption id="op-hint"></figcaption></figure>
                   <div class="hq-section-head"><h3 id="sc-plan-title"></h3><span id="sc-plan-time"></span></div>
+                  <button type="button" id="so-change" class="bp-back">Change the order</button>
+                  <div id="so-now" class="so-now"></div>
+                  <figure id="op-map-box" class="hq-map op-map hidden"><canvas id="op-map"></canvas><figcaption id="op-hint"></figcaption></figure>
+                  <div id="so-facts"></div>
                   <p id="sc-plan-empty" class="hq-empty">No standing order. Pick one to see the steps your <span data-ai-commander>Sector Commander</span> would take.</p>
                   <div id="sc-plan"></div>
                   <p id="sc-earlier" class="hq-note"></p>
