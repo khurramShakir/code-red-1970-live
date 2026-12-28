@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-eyOvk62V.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-6LHIBhSN.css">
+    <script type="module" crossorigin src="./assets/index-Cf8BZw13.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpCZa_FK.css">
   </head>
   <body>
     <div id="app">
@@ -716,15 +716,20 @@
 
             <div id="hud-staff-section" class="hud-pop-section">
               <div class="hud-pop-section-head">
-                <span class="hud-pop-section-label" style="margin-bottom:0;"><span data-ai-commander>Sector Commander</span> (AI) runs</span>
+                <span class="hud-pop-section-label" style="margin-bottom:0;">Your level of command</span>
                 <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all units you ordered yourself back to the AI">Release Locked</button>
               </div>
-              <div class="input-seg-group staff-scope-group">
-                <button type="button" class="input-seg-btn active" data-staff-scope="off"><b>Nothing</b><small>Tactical Command</small></button>
-                <button type="button" class="input-seg-btn" data-staff-scope="economy"><b>Base &amp; economy</b><small>You lead the troops</small></button>
-                <button type="button" class="input-seg-btn" data-staff-scope="full"><b>Everything</b><small>Strategic Command</small></button>
+              <div class="input-seg-group staff-scope-group two">
+                <button type="button" class="input-seg-btn active" data-command-level="tactical"><b>Tactical</b><small>You lead the troops</small></button>
+                <button type="button" class="input-seg-btn" data-command-level="strategic"><b>Strategic</b><small>You give the orders</small></button>
               </div>
-              <div id="hud-staff-scope-desc" class="staff-scope-desc">Tactical Command: you run the base and lead the troops. </div>
+              <div class="staff-scope-label"><span data-ai-commander>Sector Commander</span> (AI) does</div>
+              <div class="input-seg-group staff-scope-group two" data-level-part="tactical">
+                <button type="button" class="input-seg-btn" data-staff-scope="economy">Base &amp; Econ</button>
+                <button type="button" class="input-seg-btn active" data-staff-scope="off">None</button>
+              </div>
+              <div class="staff-scope-both hidden" data-level-part="strategic">Tactical and Base &amp; Econ</div>
+              <div id="hud-staff-scope-desc" class="staff-scope-desc">Tactical Command: you run the base and lead the troops.</div>
             </div>
 
             <div id="hud-assistant-section" class="hud-pop-section">
@@ -963,15 +968,20 @@
                   <p id="sc-plan-empty" class="hq-empty">No standing order. Pick one to see the steps your <span data-ai-commander>Sector Commander</span> would take.</p>
                   <div id="sc-plan"></div>
                   <p id="sc-earlier" class="hq-note"></p>
-                  <h3>Your <span data-ai-commander>Sector Commander</span> (AI)</h3>
-                  <div class="hq-field"><span>Runs</span>
+                  <h3>Your level of command</h3>
+                  <div class="hq-field"><span>You command</span>
                     <div class="hq-seg hq-scope">
-                      <button type="button" data-staff-scope="off"><b>Nothing</b><small>Tactical Command</small></button>
-                      <button type="button" data-staff-scope="economy"><b>Base &amp; economy</b><small>You lead the troops</small></button>
-                      <button type="button" data-staff-scope="full"><b>Everything</b><small>Strategic Command</small></button>
+                      <button type="button" data-command-level="tactical"><b>Tactical</b><small>You lead the troops</small></button>
+                      <button type="button" data-command-level="strategic"><b>Strategic</b><small>You give the orders</small></button>
                     </div></div>
+                  <div class="hq-field"><span><span data-ai-commander>Sector Commander</span> (AI)</span>
+                    <div class="hq-seg hq-scope" data-level-part="tactical">
+                      <button type="button" data-staff-scope="economy">Base &amp; Econ</button>
+                      <button type="button" data-staff-scope="off">None</button>
+                    </div>
+                    <div class="hq-both hidden" data-level-part="strategic">Does Tactical and Base &amp; Econ</div></div>
                   <p id="sc-scope-about" class="hq-note"></p>
-                  <div class="hq-field"><span>Style</span>
+                  <div class="hq-field"><span>Its style</span>
                     <div class="hq-seg">
                       <button type="button" data-staff-personality="defensive">Defensive</button>
                       <button type="button" data-staff-personality="balanced">Balanced</button>
