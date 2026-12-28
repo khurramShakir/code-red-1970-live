@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-CJqgsGA2.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-uKDYxYeJ.css">
+    <script type="module" crossorigin src="./assets/index-B4c98sWe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PEFCpFBU.css">
   </head>
   <body>
     <div id="app">
@@ -887,13 +887,18 @@
               </div>
               <button id="btn-close-cheats" type="button" aria-label="Close (F8)" title="Back to the battle (F8)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
             </div>
+            <div id="hq-status" class="hq-status">
+              <div class="hq-credits"><span>Credits</span><b id="hq-credits"></b></div>
+              <button type="button" id="hq-standing" data-hq-open="orders" title="Change the standing order"></button>
+              <button type="button" id="hq-guard" data-hq-open="overview" title="See your base defense"></button>
+            </div>
             <div id="corps-tab-command" class="hq-body">
               <div data-hq-page="overview" class="hq-overview">
                 <figure class="hq-map"><canvas id="hq-map" title="Tap a place to go there"></canvas>
                   <figcaption><span><i class="own"></i>Yours</span><span><i class="foe"></i>Enemy troops, fading with age, hollow when seen from a plane</span><span><i class="old"></i>Remembered building</span><span><i class="oil"></i>Oil Derrick</span><span class="tap">Tap the map to go there</span></figcaption></figure>
                 <div class="hq-side">
                   <dl id="hq-key-facts" class="hq-facts"></dl>
-                  <section><div class="hq-section-head"><h3>Standing order</h3><button type="button" class="hq-link" data-hq-open="orders">Change</button></div><div id="hq-order"></div></section>
+                  <section><h3>Base defense</h3><div id="hq-defence"></div></section>
                   <section><h3>Enemies</h3><div id="hq-rivals" class="hq-rivals"></div><p class="hq-note">Estimates from what your side has seen, not a promise.</p></section>
                   <section><h3>Readiness</h3><ul id="hq-notes" class="hq-notes"></ul></section>
                 </div>
