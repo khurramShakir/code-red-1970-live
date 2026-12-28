@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-BY-fQGnn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CvkDxU_9.css">
+    <script type="module" crossorigin src="./assets/index-BvT4zqUc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BA1U_kDZ.css">
   </head>
   <body>
     <div id="app">
@@ -920,7 +920,18 @@
                 </div>
               </div>
 
-              <div data-hq-page="orders" class="hq-orders hidden">
+              <div data-hq-page="orders" class="hidden">
+                <div class="hq-parts" role="tablist" aria-label="Kind of order">
+                  <button type="button" role="tab" data-hq-part="battle">Battle plans</button>
+                  <button type="button" role="tab" data-hq-part="standing" id="hq-part-standing">Standing order</button>
+                </div>
+                <div id="hq-battle" class="hq-battle">
+                  <div id="bp-cards" class="bp-cards"></div>
+                  <figure class="hq-map bp-map"><canvas id="bp-map"></canvas><figcaption id="bp-hint"></figcaption></figure>
+                  <div class="bp-side"><div id="bp-side"></div><button id="bp-go" type="button" class="hq-primary"></button><p id="bp-note" class="hq-note"></p></div>
+                  <button type="button" class="hq-primary bp-to-limits" data-bp="step" data-value="limits">Next: set limits</button>
+                </div>
+                <div id="hq-standing-order" class="hq-orders hidden">
                 <div class="hq-give">
                   <h3>Orders to your staff</h3>
                   <div class="sc-directives">
@@ -965,6 +976,7 @@
                       <button type="button" data-staff-personality="balanced">Balanced</button>
                       <button type="button" data-staff-personality="aggressive">Aggressive</button>
                     </div></div>
+                </div>
                 </div>
               </div>
 
