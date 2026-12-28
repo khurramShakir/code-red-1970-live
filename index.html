@@ -13,8 +13,8 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-CHSyLQ6B.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CJOz59VL.css">
+    <script type="module" crossorigin src="./assets/index-64IGOFhb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CHrijQfr.css">
   </head>
   <body>
     <div id="app">
@@ -257,7 +257,11 @@
                   </select>
                 </div>
               </div>
-              <div class="config-row config-row-4 diplomacy-cfg-row">
+              <div class="config-row config-row-4 config-row-6 diplomacy-cfg-row">
+                <div class="config-group">
+                  <label>CEASE-FIRE</label>
+                  <select id="skirmish-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select>
+                </div>
                 <div class="config-group">
                   <label>ALLIED SHARED VISION</label>
                   <select id="skirmish-dip-vision">
@@ -459,7 +463,11 @@
                     </div>
                   </div>
 
-                  <div class="config-row config-row-4 diplomacy-cfg-row">
+                  <div class="config-row config-row-4 config-row-6 diplomacy-cfg-row">
+                    <div class="config-group">
+                      <label>CEASE-FIRE</label>
+                      <select id="mp-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select>
+                    </div>
                     <div class="config-group">
                       <label>STRATEGIC COMMAND</label>
                       <select id="mp-commander-select" title="On: every player may use Strategic Command and an AI Sector Commander, at Normal level for all. Off: everybody leads alone.">
@@ -772,6 +780,7 @@
 
           <!-- Compact In-Game Menu Dropdown (Save, Battle Log, AI Controls, Main Menu, Exit) -->
           <div id="game-menu-popover" class="game-menu-popover hidden">
+            <div id="game-menu-ceasefire" class="game-menu-note hidden"></div>
             <button id="btn-open-menu-keep-match" class="game-menu-item primary" title="Open Main Menu while keeping your current battle paused in the background">☰ Main Menu (Keep Match)</button>
             <button id="btn-save-match" class="game-menu-item" title="Save Match Progress to Browser">💾 Save Match</button>
             <button id="btn-transcript" class="game-menu-item" title="Open Strategic Battle Transcript &amp; LLM Reasoning Log">📜 Battle Log</button>
