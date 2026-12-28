@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
-    <script type="module" crossorigin src="./assets/index-DxuGxUG0.js"></script>
+    <script type="module" crossorigin src="./assets/index-DGD9oSEo.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CvkDxU_9.css">
   </head>
   <body>
@@ -458,7 +458,7 @@
                   <div class="config-row config-row-4 diplomacy-cfg-row">
                     <div class="config-group">
                       <label>COMMANDER MODE</label>
-                      <select id="mp-commander-select" title="Every player may use the Staff Co-Pilot (at Normal level) and Strategic Command">
+                      <select id="mp-commander-select" title="Every player may use a staff (at Normal level) and Strategic Command">
                         <option value="off" selected>OFF — Classic</option>
                         <option value="on">ON — Staff &amp; Orders for All</option>
                       </select>
@@ -694,7 +694,7 @@
               <span id="hud-net-pill" class="net-pill hidden" title="Online Lockstep Network Status">🌐 ----</span>
               <span id="hud-peace-pill" class="peace-pill hidden" title="Safe base-building time before first AI attack wave">🕊️ 03:00</span>
               <span id="hud-timer" class="mono-pill">00:00</span>
-              <button id="hud-staff-pill" class="hud-staff-pill hidden" title="Staff Co-Pilot active — click to adjust scope or release locked units">● CO-PILOT</button>
+              <button id="hud-staff-pill" class="hud-staff-pill hidden" title="Strategic Command: your staff leads the base and the troops. Click to give orders">● STRATEGIC</button>
               <button id="btn-speed-toggle" class="hud-btn speed-btn" title="Cycle Game Speed ([ / ] hotkeys)">0.8×</button>
               <button id="btn-diplomacy" class="hud-btn diplomacy-btn hidden" title="Diplomacy &amp; Alliances (Propose, Tribute, Revoke)">🤝 ALLY</button>
               <button id="btn-cheat-toggle" class="hud-btn cheat-btn" title="Corps HQ: Strategic Command and Rear Support (F8)">⭐ CORPS</button>
@@ -716,15 +716,15 @@
 
             <div id="hud-staff-section" class="hud-pop-section">
               <div class="hud-pop-section-head">
-                <span class="hud-pop-section-label" style="margin-bottom:0;">STAFF CO-PILOT</span>
-                <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all manually locked squads back to Staff Co-Pilot">Release Locked</button>
+                <span class="hud-pop-section-label" style="margin-bottom:0;">YOUR COMMAND</span>
+                <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all units you ordered yourself back to your staff">Release Locked</button>
               </div>
               <div class="input-seg-group staff-scope-group">
-                <button type="button" class="input-seg-btn active" data-staff-scope="off">Off</button>
+                <button type="button" class="input-seg-btn active" data-staff-scope="off">Tactical</button>
                 <button type="button" class="input-seg-btn" data-staff-scope="economy">Base &amp; Econ</button>
-                <button type="button" class="input-seg-btn" data-staff-scope="full">Full Co-Pilot</button>
+                <button type="button" class="input-seg-btn" data-staff-scope="full">Strategic</button>
               </div>
-              <div id="hud-staff-scope-desc" class="staff-scope-desc">Manual control. Enable Base &amp; Econ or Full Co-Pilot for AI assistance.</div>
+              <div id="hud-staff-scope-desc" class="staff-scope-desc">Tactical Command: you order everything yourself.</div>
             </div>
 
             <div id="hud-assistant-section" class="hud-pop-section">
@@ -953,11 +953,11 @@
                   <div id="sc-plan"></div>
                   <p id="sc-earlier" class="hq-note"></p>
                   <h3>How your staff works</h3>
-                  <div class="hq-field"><span>It takes care of</span>
+                  <div class="hq-field"><span>You lead by</span>
                     <div class="hq-seg">
-                      <button type="button" data-staff-scope="off">Nothing</button>
+                      <button type="button" data-staff-scope="off">Tactical</button>
                       <button type="button" data-staff-scope="economy">Base &amp; Econ</button>
-                      <button type="button" data-staff-scope="full">Full Co-Pilot</button>
+                      <button type="button" data-staff-scope="full">Strategic</button>
                     </div></div>
                   <div class="hq-field"><span>Its style</span>
                     <div class="hq-seg">
