@@ -36,7 +36,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-zDRvsNUs.js"></script>
+    <script type="module" crossorigin src="./assets/index-nistKZ__.js"></script>
     
   </head>
   <body>
@@ -59,7 +59,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BbxNV3Xj.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Sz7w-Nbo.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -274,14 +274,18 @@
               <div id="skirmish-roster" class="skirmish-roster-grid"></div>
               <div class="config-row config-row-4 config-row-6">
                 <div class="config-group">
-                  <label>MAP TERRAIN <span id="skirmish-3d-mark" class="mark-3d hidden" title="In a battle between Pakistan and India you can go inside and see it in 3D">3D view available</span></label>
-                  <select id="skirmish-map-select">
-                    <option value="plains">Punjab Plains (Balanced)</option>
-                    <option value="mountains">Khyber Pass (Chokepoints)</option>
-                    <option value="delta">Bengal Delta (Rivers &amp; Bridges)</option>
-                    <option value="himalaya">Himalayan Frontier (Highland)</option>
-                    <option value="forest">Chittagong Hills (Jungle)</option>
-                  </select>
+                  <label for="skirmish-map-select">MAP TERRAIN</label>
+                  <div class="map-pick">
+                    <select id="skirmish-map-select">
+                      <button><selectedcontent></selectedcontent></button>
+                      <option value="plains">Punjab Plains<span> (Balanced)</span></option>
+                      <option value="mountains">Khyber Pass<span> (Chokepoints)</span></option>
+                      <option value="delta">Bengal Delta<span> (Rivers &amp; Bridges)</span></option>
+                      <option value="himalaya">Himalayan Frontier<span> (Highland)</span></option>
+                      <option value="forest">Chittagong Hills<span> (Jungle)</span></option>
+                    </select>
+                    <span class="badge-3d" title="You can go inside this battle and see it in 3D: from the press car, or driving a tank yourself">3D</span>
+                  </div>
                 </div>
                 <div class="config-group">
                   <label>MAP SIZE</label>
