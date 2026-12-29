@@ -36,7 +36,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DIGa5Dz8.js"></script>
+    <script type="module" crossorigin src="./assets/index-DT9GUwyk.js"></script>
     
   </head>
   <body>
@@ -59,7 +59,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-VBKl6bvh.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DsmfW1-J.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -274,7 +274,7 @@
               <div id="skirmish-roster" class="skirmish-roster-grid"></div>
               <div class="config-row config-row-4 config-row-6">
                 <div class="config-group">
-                  <label>MAP TERRAIN</label>
+                  <label>MAP TERRAIN <span id="skirmish-3d-mark" class="mark-3d hidden" title="In a battle between Pakistan and India you can go inside and see it in 3D">3D view available</span></label>
                   <select id="skirmish-map-select">
                     <option value="plains">Punjab Plains (Balanced)</option>
                     <option value="mountains">Khyber Pass (Chokepoints)</option>
@@ -896,6 +896,7 @@
               <button id="btn-speed-toggle" class="bar-btn speed-btn" title="Game speed ([ and ] keys)">0.8×</button>
               <button id="btn-diplomacy" class="bar-btn diplomacy-btn hidden" title="Allies: offer an alliance, send money, end a treaty" aria-label="Allies"><svg class="ico" aria-hidden="true"><use href="#i-allies" /></svg><span class="bar-word">Allies</span><b id="ally-offers" class="bar-count hidden"></b></button>
               <button id="btn-cheat-toggle" class="bar-btn cheat-btn" title="Corps HQ: Strategic Command and Rear Support (F8)" aria-label="Corps HQ"><svg class="ico" aria-hidden="true"><use href="#i-star" /></svg><span class="bar-word">Corps HQ</span></button>
+              <button id="btn-view3d" class="bar-btn view3d-btn hidden" title="See this battle in 3D from a press car, and drive a tank yourself">3D view</button>
               <span class="bar-line"></span>
               <button id="btn-input-nav" class="bar-btn" title="Settings: graphics, sound, controls" aria-label="Settings"><svg class="ico" aria-hidden="true"><use href="#i-gear" /></svg></button>
               <button id="btn-pause" class="bar-btn" title="Pause. You can still give orders (P)" aria-label="Pause"><svg class="ico when-running" aria-hidden="true"><use href="#i-pause" /></svg><svg class="ico when-paused" aria-hidden="true"><use href="#i-play" /></svg><b id="pauses-left" class="bar-count hidden"></b></button>
