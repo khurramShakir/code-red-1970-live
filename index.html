@@ -78,7 +78,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-D9iI5Ute.js"></script>
+    <script type="module" crossorigin src="./assets/index-DaKfaktY.js"></script>
     
   </head>
   <body>
@@ -101,7 +101,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D5neFevu.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CJBC0C_v.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -720,19 +720,16 @@
         </div>
 
         <div class="settings-page" data-settings-page="graphics">
-          <div class="set-row set-wide">
-            <div class="set-text"><b>Quality</b><span data-graphics-note></span></div>
+          <div class="set-row set-wide" id="quality-row">
+            <div class="set-text"><b>Quality</b><button id="btn-speed-test" type="button" class="set-btn only-menu"></button></div>
             <div class="input-seg-group">
-              <button type="button" class="input-seg-btn" data-graphics="auto">Auto</button>
-              <button type="button" class="input-seg-btn" data-graphics="light">Light</button>
-              <button type="button" class="input-seg-btn" data-graphics="standard">Standard</button>
-              <button type="button" class="input-seg-btn" data-graphics="high">High</button>
-              <button type="button" class="input-seg-btn" data-graphics="realistic">Realistic</button>
+              <button type="button" class="input-seg-btn" data-graphics="auto"><b>Auto</b><small></small></button>
+              <button type="button" class="input-seg-btn" data-graphics="light"><b>Light</b><small></small></button>
+              <button type="button" class="input-seg-btn" data-graphics="standard"><b>Standard</b><small></small></button>
+              <button type="button" class="input-seg-btn" data-graphics="high"><b>High</b><small></small></button>
+              <button type="button" class="input-seg-btn" data-graphics="realistic"><b>Realistic</b><small></small></button>
             </div>
-          </div>
-          <div class="set-row only-menu" id="speed-test-row">
-            <div class="set-text"><b>3D speed test</b><span id="speed-test-note" role="status"></span></div>
-            <button id="btn-speed-test" type="button" class="set-btn">Test</button>
+            <div class="quality-note"><span id="quality-note" role="status"></span><button id="btn-use-best" type="button" class="set-btn"></button></div>
           </div>
           <div class="set-row" id="phone3d-row">
             <div class="set-text"><b>3D view</b><span id="phone3d-note" role="status"></span></div>
