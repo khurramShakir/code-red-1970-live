@@ -13,6 +13,48 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <title>Code Red: 1970 — South Asia Theater</title>
+    <!-- Lays the game on its side on a phone that stays upright, see src/sideways.ts -->
+    <script>
+      (function () {
+        var KEY = 'ra1970_sideways_v1';
+        if (window.name === 'ra-sideways') return parent.postMessage('ra1970-sideways-runs', '*');
+        try {
+          if (localStorage.getItem(KEY) !== '1' || !matchMedia('(pointer: coarse)').matches) return;
+        } catch (e) {
+          return;
+        }
+        window.stop(); // this page is only the holder; the game loads inside
+        var root = document.documentElement;
+        root.innerHTML = '<head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>Code Red: 1970</title><\/head><body><\/body>'; // the build puts the game's code before the first closing head tag, so it is not written out here
+        root.style.cssText = 'background:#0b0f17;height:100%';
+        document.body.style.cssText = 'margin:0;height:100%;overflow:hidden;background:#0b0f17';
+        // As large as the page, without the places under the camera and the clock
+        var room = document.createElement('div');
+        room.style.cssText = 'position:fixed;top:env(safe-area-inset-top);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);left:env(safe-area-inset-left)';
+        var frame = document.createElement('iframe');
+        frame.name = 'ra-sideways';
+        frame.title = 'Code Red: 1970';
+        frame.allow = 'fullscreen; autoplay; clipboard-write';
+        function lay() {
+          var w = room.clientWidth, h = room.clientHeight, upright = h > w;
+          frame.style.cssText = 'position:absolute;border:0;top:0;transform-origin:0 0;left:' + (upright ? w : 0) + 'px;width:' + (upright ? h : w) + 'px;height:' + (upright ? w : h) + 'px;transform:' + (upright ? 'rotate(90deg)' : 'none');
+        }
+        document.body.appendChild(room);
+        lay();
+        addEventListener('resize', lay);
+        // Where a page may not show itself in a frame, the phone gets its upright game back
+        var late = setTimeout(function () {
+          localStorage.removeItem(KEY);
+          location.reload();
+        }, 20000);
+        addEventListener('message', function (e) {
+          if (e.source === frame.contentWindow && e.data === 'ra1970-sideways-runs') clearTimeout(late);
+        });
+        frame.src = './index.html' + location.search + location.hash;
+        room.appendChild(frame);
+        frame.addEventListener('load', function () { frame.contentWindow.focus(); });
+      })();
+    </script>
     <!-- The loading screen must show before the style sheet and the code arrive, so its styles are here -->
     <style>
       html, body { background: #0b0f17; }
@@ -36,7 +78,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-nistKZ__.js"></script>
+    <script type="module" crossorigin src="./assets/index-CSFN7eaW.js"></script>
     
   </head>
   <body>
@@ -59,7 +101,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Sz7w-Nbo.css">
+    <link rel="stylesheet" crossorigin href="./assets/index--oVqiMTQ.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -75,6 +117,10 @@
         <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4"/></symbol>
         <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
         <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+        <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+        <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 7v3.5"/></symbol>
+        <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7.5h8M17 7.5h3M4 16.5h3M12 16.5h8"/><circle cx="14.5" cy="7.5" r="2.4"/><circle cx="9.5" cy="16.5" r="2.4"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
       </svg>
       <!-- Main Menu / Campaign Select Overlay -->
@@ -117,6 +163,7 @@
                 <button id="btn-exit-app" class="hidden" title="Leave the app or fullscreen">Exit</button>
               </div>
             </div>
+            <button data-sideways class="cp-turn hidden" title="Play with the phone held sideways, also when the picture does not turn by itself">Turn sideways</button>
             <div id="main-nation-picker" class="cp-tiles" role="group" aria-label="Main country"></div>
             <button id="btn-country-details" class="cp-more" aria-expanded="false" aria-controls="main-nation-doctrine"></button>
             <div id="main-nation-doctrine" class="cp-facts"></div>
@@ -272,7 +319,7 @@
               </div>
               <div id="skirmish-llm-status" class="llm-status-strip">🤖 Math AI Ready</div>
               <div id="skirmish-roster" class="skirmish-roster-grid"></div>
-              <div class="config-row config-row-4 config-row-6">
+              <div class="config-row config-row-4 config-row-6 config-row-one-line">
                 <div class="config-group">
                   <label for="skirmish-map-select">MAP TERRAIN</label>
                   <div class="map-pick">
@@ -328,6 +375,13 @@
                     <option value="abundant">Abundant</option>
                     <option value="standard" selected>Standard</option>
                     <option value="scarce">Scarce</option>
+                  </select>
+                </div>
+                <div class="config-group config-satellite">
+                  <label>SATELLITE</label>
+                  <select id="skirmish-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed.">
+                    <option value="off" selected>OFF — Fog of War</option>
+                    <option value="on">ON — Full Map</option>
                   </select>
                 </div>
               </div>
@@ -537,7 +591,14 @@
                     </div>
                   </div>
 
-                  <div class="config-row config-row-4 config-row-6 diplomacy-cfg-row">
+                  <div class="config-row config-row-4 config-row-6 config-row-7 diplomacy-cfg-row">
+                    <div class="config-group config-satellite">
+                      <label>SATELLITE</label>
+                      <select id="mp-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed.">
+                        <option value="off" selected>OFF — Fog of War</option>
+                        <option value="on">ON — Full Map</option>
+                      </select>
+                    </div>
                     <div class="config-group">
                       <label>CEASE-FIRE</label>
                       <select id="mp-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select>
@@ -647,30 +708,35 @@
       <section id="input-nav-popover" class="settings hidden" role="dialog" aria-label="Settings">
         <header class="settings-head">
           <h2>Settings</h2>
+          <h3 id="settings-title"></h3>
           <button id="btn-input-nav-close" type="button" title="Close" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close" /></svg></button>
         </header>
         <div class="settings-tabs" role="tablist">
-          <button type="button" role="tab" data-settings-tab="graphics">Graphics</button>
-          <button type="button" role="tab" data-settings-tab="sound">Sound</button>
-          <button type="button" role="tab" data-settings-tab="controls">Controls</button>
-          <button type="button" role="tab" data-settings-tab="command" class="only-battle">Command</button>
+          <button type="button" role="tab" data-settings-tab="graphics"><svg class="ico" aria-hidden="true"><use href="#i-screen" /></svg><span>Graphics</span></button>
+          <button type="button" role="tab" data-settings-tab="sound"><svg class="ico" aria-hidden="true"><use href="#i-sound" /></svg><span>Sound</span></button>
+          <button type="button" role="tab" data-settings-tab="controls"><svg class="ico" aria-hidden="true"><use href="#i-mouse" /></svg><span>Controls</span></button>
+          <button type="button" role="tab" data-settings-tab="command" class="only-battle"><svg class="ico" aria-hidden="true"><use href="#i-star" /></svg><span>Command</span></button>
+          <button type="button" role="tab" data-settings-tab="advanced"><svg class="ico" aria-hidden="true"><use href="#i-tune" /></svg><span>Advanced</span></button>
         </div>
 
         <div class="settings-page" data-settings-page="graphics">
-          <div class="set-row">
+          <div class="set-row set-wide">
             <div class="set-text"><b>Quality</b><span data-graphics-note></span></div>
             <div class="input-seg-group">
               <button type="button" class="input-seg-btn" data-graphics="auto">Auto</button>
               <button type="button" class="input-seg-btn" data-graphics="light">Light</button>
               <button type="button" class="input-seg-btn" data-graphics="standard">Standard</button>
+              <button type="button" class="input-seg-btn" data-graphics="high">High</button>
+              <button type="button" class="input-seg-btn" data-graphics="realistic">Realistic</button>
             </div>
           </div>
-          <div class="set-row">
-            <div class="set-text"><b>Drawing</b><span>WebGL uses the graphics chip. Canvas is for old devices.</span></div>
-            <div class="input-seg-group">
-              <button type="button" class="input-seg-btn active" data-engine="pixi">WebGL</button>
-              <button type="button" class="input-seg-btn" data-engine="canvas">Canvas</button>
-            </div>
+          <div class="set-row only-menu" id="speed-test-row">
+            <div class="set-text"><b>3D speed test</b><span id="speed-test-note" role="status"></span></div>
+            <button id="btn-speed-test" type="button" class="set-btn">Test</button>
+          </div>
+          <div class="set-row hidden" id="phone3d-row">
+            <div class="set-text"><b>3D view</b><span id="phone3d-note" role="status"></span></div>
+            <button id="btn-phone3d" type="button" class="set-btn">Switch on</button>
           </div>
           <div class="set-row">
             <div class="set-text"><b>Water and plants</b><span id="scenery-about"></span></div>
@@ -680,10 +746,6 @@
               <button type="button" class="input-seg-btn" data-scenery="still">Simple</button>
             </div>
           </div>
-          <div class="set-row">
-            <div class="set-text"><b>Detailed buildings</b><span id="hd-packs-about"></span></div>
-            <button id="btn-hd-packs" type="button" class="set-btn">Manage</button>
-          </div>
           <div class="set-row only-battle">
             <div class="set-text"><b>Zoom</b></div>
             <div class="set-zoom">
@@ -692,29 +754,47 @@
               <button id="btn-zoom-in" type="button" class="set-btn" aria-label="Zoom in">+</button>
             </div>
           </div>
+          <div class="set-row hidden">
+            <div class="set-text"><b>Phone held sideways</b><span>If the picture does not turn by itself</span></div>
+            <button data-sideways type="button" class="set-btn">Turn sideways</button>
+          </div>
           <div class="set-row" id="fullscreen-row">
             <div class="set-text"><b>Full screen</b></div>
-            <button id="btn-fullscreen" type="button" class="set-btn">Turn on</button>
-          </div>
-          <div class="set-row only-battle">
-            <div class="set-text"><b>Show speed</b><span>Pictures per second and other measurements (F9)</span></div>
-            <button id="btn-perf-toggle" type="button" class="set-switch" role="switch" aria-checked="false" aria-label="Show speed"><i></i></button>
+            <button id="btn-fullscreen" type="button" class="set-switch" role="switch" aria-checked="false" aria-label="Full screen"><i></i></button>
           </div>
         </div>
 
         <div class="settings-page" data-settings-page="sound">
-          <div class="set-row"><div class="set-text"><b>Music</b></div><button id="btn-music-toggle" type="button" class="set-switch" role="switch" aria-checked="true" aria-label="Music"><i></i></button></div>
           <div class="set-row set-volume">
-            <label for="volume-music">Music volume</label>
-            <input id="volume-music" type="range" min="0" max="200" step="5" value="100" />
+            <div class="set-text"><b>Music</b></div>
+            <input id="volume-music" type="range" min="0" max="200" step="5" value="100" aria-label="Music volume" />
             <output id="volume-music-now" for="volume-music">100%</output>
+            <button id="btn-music-toggle" type="button" class="set-switch" role="switch" aria-checked="true" aria-label="Music"><i></i></button>
+          </div>
+          <div class="set-row set-volume">
+            <div class="set-text"><b>Effects and voice</b></div>
+            <input id="volume-effects" type="range" min="0" max="200" step="5" value="100" aria-label="Effects and voice volume" />
+            <output id="volume-effects-now" for="volume-effects">100%</output>
           </div>
           <div class="set-row"><div class="set-text"><b>Sound effects</b><span>Weapons, engines and buttons</span></div><button id="btn-sfx-toggle" type="button" class="set-switch" role="switch" aria-checked="true" aria-label="Sound effects"><i></i></button></div>
           <div class="set-row"><div class="set-text"><b>Voice</b><span>Spoken reports from the battle</span></div><button id="btn-voice-toggle" type="button" class="set-switch" role="switch" aria-checked="true" aria-label="Voice"><i></i></button></div>
-          <div class="set-row set-volume">
-            <label for="volume-effects">Effects and voice volume</label>
-            <input id="volume-effects" type="range" min="0" max="200" step="5" value="100" />
-            <output id="volume-effects-now" for="volume-effects">100%</output>
+        </div>
+
+        <div class="settings-page" data-settings-page="advanced">
+          <div class="set-row">
+            <div class="set-text"><b>Drawing</b><span>Canvas is only for old devices</span></div>
+            <div class="input-seg-group">
+              <button type="button" class="input-seg-btn active" data-engine="pixi">WebGL</button>
+              <button type="button" class="input-seg-btn" data-engine="canvas">Canvas</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-text"><b>Detailed buildings</b><span id="hd-packs-about"></span></div>
+            <button id="btn-hd-packs" type="button" class="set-btn">Manage</button>
+          </div>
+          <div class="set-row only-battle">
+            <div class="set-text"><b>Show speed</b><span>Pictures per second (F9)</span></div>
+            <button id="btn-perf-toggle" type="button" class="set-switch" role="switch" aria-checked="false" aria-label="Show speed"><i></i></button>
           </div>
         </div>
 
@@ -736,7 +816,7 @@
           <div id="hud-staff-section">
             <div class="set-label">
               <b>Your level of command</b>
-              <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Hand all units you ordered yourself back to the AI">Release Locked</button>
+              <button id="btn-staff-release-all" type="button" class="nav-reset-link hidden" title="Your Sector Commander leads all units again that you ordered yourself">Give back</button>
             </div>
             <div class="input-seg-group staff-scope-group two">
               <button type="button" class="input-seg-btn active" data-command-level="tactical"><b>Tactical</b><small>You lead the troops</small></button>
@@ -881,8 +961,6 @@
           <div id="top-bar">
             <div class="top-left">
               <span id="hud-faction-badge" class="bar-side"></span>
-              <span id="hud-mission-name" class="mission-title">Mission</span>
-              <span id="hud-objective" class="objective-text">Objective</span>
             </div>
             <!-- Credits and power, where the build menu is not always open (phones and upright tablets) -->
             <div id="mobile-res-pill" class="mobile-res-pill">
@@ -910,6 +988,7 @@
 
           <!-- Game menu: save, battle log, leave -->
           <div id="game-menu-popover" class="game-menu-popover hidden">
+            <div class="game-menu-about"><b id="hud-mission-name"></b><span id="hud-objective"></span></div>
             <div id="game-menu-ceasefire" class="game-menu-note hidden"></div>
             <button id="btn-save-match" class="game-menu-item" title="Save the battle in this browser"><svg class="ico" aria-hidden="true"><use href="#i-save" /></svg>Save battle</button>
             <button id="btn-transcript" class="game-menu-item" title="Everything that happened, and why the AI did what it did"><svg class="ico" aria-hidden="true"><use href="#i-log" /></svg>Battle log</button>
