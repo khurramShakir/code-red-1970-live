@@ -78,7 +78,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CCl_LacR.js"></script>
+    <script type="module" crossorigin src="./assets/index-s1tR5leQ.js"></script>
     
   </head>
   <body>
@@ -952,6 +952,21 @@
             <button id="btn-pwa-install-close" class="hud-btn">✕</button>
           </div>
           <div id="pwa-install-body" class="pwa-modal-body"></div>
+        </div>
+      </div>
+
+      <!-- Exit in the app on an iPhone or iPad (src/pwa.ts) -->
+      <div id="leave-note" class="overlay hidden" style="z-index:80;" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+        <div class="pwa-modal-panel">
+          <div class="pwa-modal-head">
+            <img src="./icons/icon-192.png" alt="" class="pwa-modal-icon" />
+            <div><h2 id="leave-title">Leave the game</h2></div>
+            <button class="hud-btn" aria-label="Close">✕</button>
+          </div>
+          <div class="pwa-modal-body">
+            <p><strong>Swipe up from the bottom edge of the screen</strong>, or press the Home button if your device has one. The sound stops by itself.</p>
+            <p>iPhones and iPads do not let a game close itself.</p>
+          </div>
         </div>
       </div>
 
