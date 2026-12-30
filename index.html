@@ -17,7 +17,10 @@
     <script>
       (function () {
         var KEY = 'ra1970_sideways_v1';
-        if (window.name === 'ra-sideways') return parent.postMessage('ra1970-sideways-runs', '*');
+        if (window.name === 'ra-sideways') {
+          document.documentElement.classList.add('turned'); // see the end of sidewaysPhone.css
+          return parent.postMessage('ra1970-sideways-runs', '*');
+        }
         try {
           if (localStorage.getItem(KEY) !== '1' || !matchMedia('(pointer: coarse)').matches) return;
         } catch (e) {
@@ -78,7 +81,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-BUDk_Xde.js"></script>
+    <script type="module" crossorigin src="./assets/index-DzH1vNng.js"></script>
     
   </head>
   <body>
@@ -101,7 +104,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CydR0bwG.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Yy_1-mvv.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
