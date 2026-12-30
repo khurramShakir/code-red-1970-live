@@ -78,7 +78,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-ByBn0T45.js"></script>
+    <script type="module" crossorigin src="./assets/index-CCl_LacR.js"></script>
     
   </head>
   <body>
@@ -101,7 +101,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DWTd109n.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BdhcZISY.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -734,9 +734,13 @@
             <div class="set-text"><b>3D speed test</b><span id="speed-test-note" role="status"></span></div>
             <button id="btn-speed-test" type="button" class="set-btn">Test</button>
           </div>
-          <div class="set-row hidden" id="phone3d-row">
+          <div class="set-row" id="phone3d-row">
             <div class="set-text"><b>3D view</b><span id="phone3d-note" role="status"></span></div>
-            <button id="btn-phone3d" type="button" class="set-btn">Switch on</button>
+            <div class="input-seg-group">
+              <button type="button" class="input-seg-btn" data-view3d="auto">Auto</button>
+              <button type="button" class="input-seg-btn" data-view3d="on">On</button>
+              <button type="button" class="input-seg-btn" data-view3d="off">Off</button>
+            </div>
           </div>
           <div class="set-row">
             <div class="set-text"><b>Water and plants</b><span id="scenery-about"></span></div>
