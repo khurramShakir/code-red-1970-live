@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Code Red: 1970" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="files-list" content="assets/files-4ce1cc5c60a03780.json" />
+    <meta name="files-list" content="assets/files-0990407129e5da42.json" />
     <link rel="manifest" href="./manifest.webmanifest?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
@@ -82,7 +82,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-9VmevWtj.js"></script>
+    <script type="module" crossorigin src="./assets/index-DjHdeSSL.js"></script>
     
   </head>
   <body>
@@ -105,7 +105,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-h6PMJtlC.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C8T1eYGK.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -334,7 +334,7 @@
               </div>
               <div id="skirmish-llm-status" class="llm-status-strip">🤖 Math AI Ready</div>
               <div id="skirmish-roster" class="skirmish-roster-grid"></div>
-              <div class="config-row config-row-4 config-row-6 config-row-one-line">
+              <div class="config-row config-row-4 config-row-6">
                 <div class="config-group">
                   <label for="skirmish-map-select">MAP TERRAIN</label>
                   <div class="map-pick">
@@ -392,15 +392,22 @@
                     <option value="scarce">Scarce</option>
                   </select>
                 </div>
-                <div class="config-group config-satellite">
+              </div>
+              <div class="config-row config-row-4 config-row-6 config-row-8 diplomacy-cfg-row">
+                <div class="config-group">
                   <label>SATELLITE</label>
                   <select id="skirmish-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed.">
                     <option value="off" selected>OFF — Fog of War</option>
                     <option value="on">ON — Full Map</option>
                   </select>
                 </div>
-              </div>
-              <div class="config-row config-row-4 config-row-6 diplomacy-cfg-row">
+                <div class="config-group">
+                  <label>HARVESTERS</label>
+                  <select id="skirmish-harvesters-select" title="Protected: nobody can destroy a Harvester, yours or theirs, and computer players don't go for them. Refineries can still be destroyed.">
+                    <option value="off" selected>Can Be Destroyed</option>
+                    <option value="on">PROTECTED</option>
+                  </select>
+                </div>
                 <div class="config-group">
                   <label>CEASE-FIRE</label>
                   <select id="skirmish-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select>
@@ -606,12 +613,19 @@
                     </div>
                   </div>
 
-                  <div class="config-row config-row-4 config-row-6 config-row-7 diplomacy-cfg-row">
+                  <div class="config-row config-row-4 config-row-6 config-row-9 diplomacy-cfg-row">
                     <div class="config-group config-satellite">
                       <label>SATELLITE</label>
                       <select id="mp-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed.">
                         <option value="off" selected>OFF — Fog of War</option>
                         <option value="on">ON — Full Map</option>
+                      </select>
+                    </div>
+                    <div class="config-group">
+                      <label>HARVESTERS</label>
+                      <select id="mp-harvesters-select" title="Protected: nobody can destroy a Harvester, yours or theirs, and computer players don't go for them. Refineries can still be destroyed.">
+                        <option value="off" selected>Can Be Destroyed</option>
+                        <option value="on">PROTECTED</option>
                       </select>
                     </div>
                     <div class="config-group">

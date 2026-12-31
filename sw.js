@@ -1,7 +1,7 @@
 // Code Red: 1970 — Auto-Updating Offline-Capable Service Worker
 // Every `npm run build` stamps a fresh BUILD_VERSION so installed apps on
 // iPad, Android, Windows PC & Chromebook automatically receive GitHub updates!
-const BUILD_VERSION = '20261231182201';
+const BUILD_VERSION = '20261231182251';
 const CACHE_NAME = `ra1970-pwa-${BUILD_VERSION}`;
 
 /**
