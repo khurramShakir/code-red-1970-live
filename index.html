@@ -81,7 +81,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CzRjGvet.js"></script>
+    <script type="module" crossorigin src="./assets/index-DNVw0y0b.js"></script>
     
   </head>
   <body>
@@ -445,8 +445,8 @@
             <div class="mp-lobby">
               <div class="mp-connect-bar">
                 <div class="config-group mp-name-group" style="flex:1;">
-                  <label>YOUR CALLSIGN</label>
-                  <input id="mp-player-name" type="text" maxlength="20" value="Commander" placeholder="Your Name" />
+                  <label for="mp-player-name">YOUR NAME</label>
+                  <input id="mp-player-name" type="text" maxlength="20" placeholder="Type your name" autocomplete="nickname" spellcheck="false" />
                 </div>
                 <button id="btn-mp-server-toggle" class="hud-btn mp-server-toggle-btn" title="Switch between live Cloudflare server and local LAN relay">⚙ Server: Cloudflare (Live) ▾</button>
               </div>
@@ -462,7 +462,7 @@
                 <div class="mp-invite-head">
                   <span class="mp-invite-pill">📡 PARTY INVITE</span>
                   <h3 id="mp-invite-title">You're invited to Room ----</h3>
-                  <p>Enter your callsign above and tap below to join immediately — rooms auto-expand up to 6 players!</p>
+                  <p>Type your name above and tap below to join immediately — rooms auto-expand up to 6 players!</p>
                 </div>
                 <div class="mp-invite-actions">
                   <button id="btn-mp-invite-join" class="primary-btn mp-invite-join-btn">🚀 JOIN ROOM NOW</button>
