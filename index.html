@@ -81,7 +81,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DpWk4yXw.js"></script>
+    <script type="module" crossorigin src="./assets/index-w_mxhPN8.js"></script>
     
   </head>
   <body>
@@ -104,7 +104,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D_Nuunsv.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-h6PMJtlC.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -1136,6 +1136,7 @@
           <!-- Shown while an Engineer, mine sweeper, commando or damaged vehicle is selected, or a trench is being drawn -->
           <div id="mine-bar" class="mine-bar hidden">
             <button id="btn-stop-digging" class="hidden" type="button">✕ CANCEL TRENCH</button>
+            <button id="btn-go-helipad" type="button"></button>
             <button id="btn-go-repair" type="button"></button>
             <button id="btn-lay-mines" type="button"></button>
             <button id="btn-free-mines" type="button" data-cheat="free-mines" title="Try mines out: no money and no Barracks needed. Only in battles against the computer."></button>
@@ -1252,7 +1253,7 @@
                     <div id="op-cards" class="bp-cards op-cards"></div>
                     <div id="op-numbers" class="bp-side"></div>
                   </div>
-                  <div class="hq-field"><span>Train most of</span>
+                  <div class="hq-field hq-many"><span>Train most of</span>
                     <div class="hq-seg">
                       <button type="button" data-staff-favour="balanced">Mixed</button>
                       <button type="button" data-staff-favour="infantry">Infantry</button>
@@ -1260,6 +1261,12 @@
                       <button type="button" data-staff-favour="artillery">Artillery</button>
                       <button type="button" data-staff-favour="anti_armour">Anti-tank</button>
                     </div></div>
+                  <div class="hq-field"><span>Air defense</span>
+                    <div class="hq-seg" id="sc-air">
+                      <button type="button" data-staff-air="off">As needed</button>
+                      <button type="button" data-staff-air="on">Build it up</button>
+                    </div></div>
+                  <p id="sc-air-note" class="hq-note"></p>
                   <div class="hq-field"><span>Mines on the enemy's roads</span>
                     <div class="hq-seg" id="sc-mines">
                       <button type="button" data-staff-mines="0">None</button>
@@ -1327,6 +1334,10 @@
                 <button data-cheat="reveal" id="cheat-btn-reveal">🛰️ Reveal Map: OFF</button>
                 <button data-cheat="free-mines" id="cheat-btn-mines" title="Engineers lay mines without money or a Barracks">💣 Free Mines: OFF</button>
                 <button data-cheat="superweapon">⚡ Ready General Powers</button>
+                <button data-cheat="gunship" id="cheat-btn-gunship" title="A gunship on a Helipad at once, without money or the buildings it needs">🚁 Gunship and Helipad now</button>
+                <button data-cheat="generals-tank" id="cheat-btn-generals-tank" title="Free, and no buildings needed. Only one at a time.">⭐⭐⭐ General's Tank: FREE</button>
+                <button data-cheat="sniper" title="One sniper at your Barracks at once, without money or the buildings it needs. Select it and choose Go inside to lead it in 3D.">🎯 Sniper now</button>
+                <button data-cheat="commando" title="One commando at your Barracks at once, without money or the buildings it needs. Select it and choose Go inside to lead it in 3D.">🥷 Commando now</button>
               </div>
               <div class="corps-combat-section">
                 <div class="cheat-subhead">Air cover and reserves</div>
