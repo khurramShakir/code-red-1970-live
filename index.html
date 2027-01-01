@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Code Red: 1970" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="files-list" content="assets/files-0af563e1c9ba4ef3.json" />
+    <meta name="files-list" content="assets/files-e1e74cb98ca695cd.json" />
     <link rel="manifest" href="./manifest.webmanifest?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
@@ -59,6 +59,16 @@
         frame.addEventListener('load', function () { frame.contentWindow.focus(); });
       })();
     </script>
+    <script>
+      // The style of the screens (src/ui/screenStyle.ts), early enough for the loading screen
+      (function () {
+        var kept = null;
+        try { kept = localStorage.getItem('cr1970_screen_style_v1'); } catch (e) { /* The browser keeps nothing */ }
+        document.documentElement.dataset.screenStyle = kept === 'war' ? 'war' : 'classic';
+        try { kept = localStorage.getItem('cr1970_letters_v1'); } catch (e) { kept = null; }
+        document.documentElement.dataset.letters = kept === 'classic' ? 'classic' : 'type';
+      })();
+    </script>
     <!-- The loading screen must show before the style sheet and the code arrive, so its styles are here -->
     <style>
       html, body { background: #0b0f17; }
@@ -81,8 +91,25 @@
       }
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
+      [data-screen-style='war'] #loading-screen {
+        background:
+          radial-gradient(ellipse 75% 95% at 50% 42%, transparent 45%, rgba(9, 7, 4, 0.93) 100%),
+          linear-gradient(rgba(70, 52, 24, 0.34), rgba(70, 52, 24, 0.34)),
+          url('./warroom/chart.webp') center / cover #9c8659;
+        font-family: 'Special Elite', 'Courier New', monospace; -webkit-text-stroke: 0.5px currentColor;
+      }
+      [data-screen-style='war'][data-letters='classic'] #loading-screen { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-text-stroke: 0; }
+      [data-screen-style='war'] #loading-title {
+        margin-bottom: 14px; padding: 14px 26px 8px; background: linear-gradient(170deg, #f1e6c9, #dccba2); box-shadow: 0 9px 22px rgba(0, 0, 0, 0.6);
+        color: #2b2418; font-family: 'Saira Stencil One', 'Arial Narrow', sans-serif; font-weight: 400; -webkit-text-stroke: 0; transform: rotate(-1deg);
+      }
+      [data-screen-style='war'] #loading-title span { color: #b3201c; }
+      [data-screen-style='war'] :is(#loading-detail, #loading-label) { color: #fff6dc; text-shadow: 0 1px 3px #1c1206, 0 0 7px #1c1206; }
+      [data-screen-style='war'] #loading-bar { height: 12px; border: 2px solid #f1e6c9; background: rgba(28, 18, 6, 0.75); }
+      [data-screen-style='war'] #loading-fill { background: #b3201c; }
+      [data-screen-style='war'] #loading-skip { border-color: #8f7d57; background: #f1e6c9; color: #2b2418; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DkWIiJzW.js"></script>
+    <script type="module" crossorigin src="./assets/index-Da5DvJn2.js"></script>
     
   </head>
   <body>
@@ -105,7 +132,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-h287AtmK.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bh1CyPmL.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -117,6 +144,7 @@
         <symbol id="i-allies" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3.2"/><path d="M2.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 5.6a3.2 3.2 0 0 1 0 5.9M17.5 14.4c2.4.7 4 2.6 4 5.1"/></symbol>
         <symbol id="i-signal" viewBox="0 0 24 24"><path d="M5.5 21V3.5M5.5 4.5h12.5l-3 4.2 3 4.3H5.5"/></symbol>
         <symbol id="i-replay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/></symbol>
+        <symbol id="i-parade" viewBox="0 0 24 24"><path d="M5 21V3.5M5 4.5c3-2 6 1.5 9 0s4-1 5-.5v8c-1-.5-2-1-5 .5s-6-2-9 0"/></symbol>
         <symbol id="i-film" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="1.5"/><path d="M15.5 10.5l6-3v9l-6-3"/></symbol>
         <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M4.5 19.5h15"/></symbol>
         <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4"/></symbol>
@@ -178,6 +206,7 @@
               <div class="cp-tools">
                 <button id="btn-update-game" class="hidden" title="A newer version of the game is ready. This loads it">Update</button>
                 <button id="btn-install-pwa" title="Install Code Red: 1970 as an app on Android, iPad, Windows PC or Chromebook">Install app</button>
+                <button id="btn-parade" title="Watch all units of a country march past in 3D, with their strengths" aria-label="Defense Parade"><svg class="ico" aria-hidden="true"><use href="#i-parade" /></svg><span>Defense Parade</span></button>
                 <button id="btn-film-studio" title="Let the game play by itself and make a video or pictures of it" aria-label="Film Studio"><svg class="ico" aria-hidden="true"><use href="#i-film" /></svg><span>Film Studio</span></button>
                 <button id="btn-open-replay" title="Watch a recorded battle or load a replay file" aria-label="Replays"><svg class="ico" aria-hidden="true"><use href="#i-replay" /></svg><span>Replays</span></button>
                 <input id="replay-file-input" type="file" accept=".json" class="hidden" />
@@ -199,11 +228,12 @@
                   <button class="view-btn" data-camp-view="cards">All 9 missions</button>
                 </div>
                 <span class="camp-toolbar-sep" aria-hidden="true"></span>
-                <div class="camp-diff-picker" title="Choose difficulty for all Campaign missions (Easy = 3-min peace, Harvester safe, slower AI)">
+                <div class="camp-diff-picker" title="Choose difficulty for all Campaign missions (Easy = 3-min peace, Harvester safe, slower AI; Expert = an enemy general who plans)">
                   <span class="diff-lbl">Level</span>
                   <button class="cdiff-btn active" data-camp-diff="easy">Easy</button>
                   <button class="cdiff-btn" data-camp-diff="normal">Normal</button>
                   <button class="cdiff-btn" data-camp-diff="hard">Hard</button>
+                  <button class="cdiff-btn" data-camp-diff="expert">Expert</button>
                 </div>
               </div>
               <div class="camp-toolbar-group">
@@ -223,7 +253,8 @@
                 <div class="theater-map-sheet">
                 <img
                   class="theater-map-img"
-                  src="./maps/south_asia_theater.webp"
+                  data-classic="./maps/south_asia_theater.webp"
+                  data-war="./warroom/theater.webp"
                   alt="South Asia 1970s Vintage Yellow Paper War-Room Operations Map"
                 />
                 <svg class="theater-svg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -629,6 +660,20 @@
               <button type="button" class="input-seg-btn" data-graphics="realistic"><b>Realistic</b><small></small></button>
             </div>
             <div class="quality-note"><span id="quality-note" role="status"></span><button id="btn-use-best" type="button" class="set-btn"></button></div>
+          </div>
+          <div class="set-row">
+            <div class="set-text"><b>Screen style</b><span>How the menu and Strategic Command look</span></div>
+            <div class="input-seg-group" role="group" aria-label="Screen style">
+              <button type="button" class="input-seg-btn" data-style-pick="war">War room</button>
+              <button type="button" class="input-seg-btn" data-style-pick="classic">Classic</button>
+            </div>
+          </div>
+          <div class="set-row" id="letters-row">
+            <div class="set-text"><b>Letters</b><span>In the War room style. Classic is easier to read</span></div>
+            <div class="input-seg-group" role="group" aria-label="Letters">
+              <button type="button" class="input-seg-btn" data-letters-pick="type">Typewriter</button>
+              <button type="button" class="input-seg-btn" data-letters-pick="classic">Classic</button>
+            </div>
           </div>
           <div class="set-row" id="phone3d-row">
             <div class="set-text"><b>3D view</b><span id="phone3d-note" role="status"></span></div>
@@ -1059,7 +1104,7 @@
           <!-- Strategic Command and Rear Support. The battle goes on beside it. -->
           <div id="cheat-drawer" class="hq hidden" role="dialog" aria-label="Strategic Command">
             <div class="hq-head">
-              <h2>Strategic Command</h2>
+              <h2>Strategic <span>Command</span></h2>
               <div class="hq-tabs" role="tablist">
                 <button type="button" role="tab" data-corps-tab="command" data-hq-view="overview">Overview</button>
                 <button type="button" role="tab" data-corps-tab="command" data-hq-view="orders">Orders</button>
@@ -1068,6 +1113,7 @@
                 <button type="button" role="tab" data-corps-tab="command" data-hq-view="report">Report</button>
                 <button type="button" role="tab" data-corps-tab="rear" title="Rear Support: war funds, air cover and reinforcements">Support</button>
               </div>
+              <button id="btn-hq-style" type="button" data-style-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="half" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg><span></span></button>
               <button id="btn-close-cheats" type="button" title="Back to the battle (Esc or F8)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 3.5 11.5 10 18M4 11.5h16.5"/></svg><span>Back to battle</span><kbd aria-hidden="true">Esc</kbd></button>
             </div>
             <!-- Training only: the next tap, because this screen covers the coach card -->
@@ -1240,6 +1286,7 @@
                 <button data-cheat="superweapon">⚡ Ready General Powers</button>
                 <button data-cheat="gunship" id="cheat-btn-gunship" title="A gunship on a Helipad at once, without money or the buildings it needs">🚁 Gunship and Helipad now</button>
                 <button data-cheat="generals-tank" id="cheat-btn-generals-tank" title="Free, and no buildings needed. Only one at a time.">⭐⭐⭐ General's Tank: FREE</button>
+                <button data-cheat="new-hq" id="cheat-btn-new-hq" title="Free and ready at once, when you have lost yours. You choose the place, near one of your buildings.">🏛️ New Command Headquarters</button>
                 <button data-cheat="sniper" title="One sniper at your Barracks at once, without money or the buildings it needs. Select it and choose Go inside to lead it in 3D.">🎯 Sniper now</button>
                 <button data-cheat="commando" title="One commando at your Barracks at once, without money or the buildings it needs. Select it and choose Go inside to lead it in 3D.">🥷 Commando now</button>
               </div>
