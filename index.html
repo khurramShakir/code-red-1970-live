@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Code Red: 1970" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="files-list" content="assets/files-77cf6228e5ad081e.json" />
+    <meta name="files-list" content="assets/files-206c8e7e6b3fa5a7.json" />
     <link rel="manifest" href="./manifest.webmanifest?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
@@ -82,7 +82,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-zLrvEL8x.js"></script>
+    <script type="module" crossorigin src="./assets/index-BamIDOaj.js"></script>
     
   </head>
   <body>
@@ -105,7 +105,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-iz3PpIIc.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CEmyMUxs.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -168,6 +168,13 @@
                 <h1>CODE RED: <span>1970</span></h1>
                 <p>South Asia Theater, 1965–1975</p>
               </div>
+          <nav class="menu-tabs">
+            <button class="tab-btn active" data-menu-tab="campaign">Campaign</button>
+            <button class="tab-btn" data-menu-tab="training">Training</button>
+            <button class="tab-btn" data-menu-tab="skirmish">Skirmish</button>
+            <button class="tab-btn" data-menu-tab="multiplayer">Multiplayer</button>
+            <button class="tab-btn" data-menu-tab="controls">Controls</button>
+          </nav>
               <div class="cp-tools">
                 <button id="btn-update-game" class="hidden" title="A newer version of the game is ready. This loads it">Update</button>
                 <button id="btn-install-pwa" title="Install Code Red: 1970 as an app on Android, iPad, Windows PC or Chromebook">Install app</button>
@@ -183,14 +190,6 @@
             <button id="btn-country-details" class="cp-more" aria-expanded="false" aria-controls="main-nation-doctrine"></button>
             <div id="main-nation-doctrine" class="cp-facts"></div>
           </header>
-
-          <div class="menu-tabs">
-            <button class="tab-btn active" data-menu-tab="campaign">CAMPAIGN</button>
-            <button class="tab-btn" data-menu-tab="training">TRAINING</button>
-            <button class="tab-btn" data-menu-tab="skirmish">SKIRMISH</button>
-            <button class="tab-btn" data-menu-tab="multiplayer">MULTIPLAYER</button>
-            <button class="tab-btn" data-menu-tab="controls">CONTROLS</button>
-          </div>
 
           <div id="menu-tab-campaign" class="menu-tab-content active">
             <div class="campaign-toolbar">
@@ -320,143 +319,83 @@
           </div>
 
           <div id="menu-tab-skirmish" class="menu-tab-content">
-            <div class="skirmish-config">
-              <div class="skirmish-top-bar">
-                <div class="skirmish-count-group">
-                  <label>PLAYERS (HUMANS + AI)</label>
-                  <div id="skirmish-player-count" class="skirmish-count-pills">
-                    <button class="pcount-btn active" data-pcount="2">2P (1v1)</button>
-                    <button class="pcount-btn" data-pcount="3">3P</button>
-                    <button class="pcount-btn" data-pcount="4">4P</button>
-                    <button class="pcount-btn" data-pcount="5">5P</button>
-                    <button class="pcount-btn" data-pcount="6">6P MASSIVE</button>
+            <div class="ms">
+              <div class="ms-top"><button type="button" class="ms-back" data-ms-back aria-label="Back to the menu"><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M8 1L2 7.5l6 6.5" /></svg></button><h2>Skirmish</h2><button type="button" class="ms-btn" data-ms-settings>Settings</button></div>
+              <div class="ms-main">
+              <div class="ms-head">
+                <div class="ms-count" id="skirmish-player-count"><span>Players</span><div class="ms-seg" role="group" aria-label="Number of players"><button type="button" class="active" data-pcount="2">2</button><button type="button" class="" data-pcount="3">3</button><button type="button" class="" data-pcount="4">4</button><button type="button" class="" data-pcount="5">5</button><button type="button" class="" data-pcount="6">6</button></div></div>
+                <div class="ms-teams" id="skirmish-quick-teams"><button type="button" class="ms-btn" data-teams="alone">Everyone alone</button><button type="button" class="ms-btn" data-teams="two">Two even teams</button></div>
+              </div>
+              <div id="skirmish-roster" class="ms-list"></div>
+              <button type="button" id="skirmish-own-country" class="ms-own"></button>
+              <div id="skirmish-own-facts" class="cp-facts ms-own-facts hidden"></div>
+              <section class="ms-fold" data-fold="lead">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>You lead</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>You lead</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-lead" data-lead="skirmish">
+                    <div class="ms-lead-row">
+                      <div><h3>How you lead</h3><p data-lead-about></p></div>
+                      <div class="ms-seg" role="group" aria-label="Level of command">
+                        <button type="button" data-lead-scope="off">Tactical, alone</button>
+                        <button type="button" data-lead-scope="economy">Tactical, with help</button>
+                        <button type="button" data-lead-scope="full">Strategic</button>
+                      </div>
+                    </div>
+                    <div class="ms-lead-row" data-lead-ranks>
+                      <div><h3>Your <span data-ai-commander>Sector Commander</span></h3><p data-lead-rank-about></p></div>
+                      <div class="ms-seg" role="group" aria-label="Rank">
+                        <button type="button" data-lead-rank="normal">Major<span class="rank-stars" aria-hidden="true">★</span></button>
+                        <button type="button" data-lead-rank="hard">Brigadier<span class="rank-stars" aria-hidden="true">★★</span></button>
+                        <button type="button" data-lead-rank="expert">Major General<span class="rank-stars" aria-hidden="true">★★★</span></button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <span class="skirmish-hint">Click any ● color dot to customize • Set independent Difficulty &amp; AI Brain (Math AI / Gemini / Claude / ChatGPT) per opponent!</span>
+              </section>
               </div>
-              <div id="skirmish-llm-status" class="llm-status-strip">🤖 Math AI Ready</div>
-              <div id="skirmish-roster" class="skirmish-roster-grid"></div>
-              <div class="config-row config-row-4 config-row-6">
-                <div class="config-group">
-                  <label for="skirmish-map-select">MAP TERRAIN</label>
-                  <div class="map-pick">
-                    <select id="skirmish-map-select">
-                      <button><selectedcontent></selectedcontent></button>
-                      <option value="plains">Punjab Plains<span> (Balanced)</span></option>
-                      <option value="mountains">Khyber Pass<span> (Chokepoints)</span></option>
-                      <option value="delta">Bengal Delta<span> (Rivers &amp; Bridges)</span></option>
-                      <option value="himalaya">Himalayan Frontier<span> (Highland)</span></option>
-                      <option value="forest">Chittagong Hills<span> (Jungle)</span></option>
-                    </select>
-                    <span class="badge-3d" title="You can go inside this battle and see it in 3D: from the press car, or driving a tank yourself">3D</span>
+              <div class="ms-side">
+              <section class="ms-fold" data-fold="map">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>Map</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>Map</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-map">
+                    <canvas id="skirmish-map-preview" class="ms-preview" role="img" aria-label="A map of this kind, with the starting places"></canvas>
+                    <div class="ms-map-facts">
+                      <div class="map-pick"><select id="skirmish-map-select" aria-label="Map"><button><selectedcontent></selectedcontent></button><option value="plains">Punjab Plains</option><option value="mountains">Khyber Pass</option><option value="delta">Bengal Delta</option><option value="himalaya">Himalayan Frontier</option><option value="forest">Chittagong Hills</option></select><span class="badge-3d" title="You can go inside this battle and see it in 3D: from the press car, or driving a tank yourself">3D</span></div>
+                      <label class="ms-kv"><span>Size</span><select id="skirmish-size-select"><option value="standard">Standard</option><option value="large" selected>Large</option><option value="huge">Huge</option><option value="massive">Massive</option></select></label>
+                      <label class="ms-kv"><span>Weather</span><select id="skirmish-weather-select"><option value="clear" selected>Clear</option><option value="dusk">Dusk</option><option value="monsoon">Monsoon</option></select></label>
+                    </div>
+                    <p class="ms-note">An example. The land and who starts where are new in every battle.</p>
                   </div>
                 </div>
-                <div class="config-group">
-                  <label>MAP SIZE</label>
-                  <select id="skirmish-size-select">
-                    <option value="standard">Standard (64×48)</option>
-                    <option value="large" selected>Large (96×72)</option>
-                    <option value="huge">Huge (128×96)</option>
-                    <option value="massive">Massive (160×120)</option>
-                  </select>
+              </section>
+              <section class="ms-fold" data-fold="rules">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>Rules</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>Rules</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-rules">
+                    <div class="ms-group"><h3>Time</h3><label class="ms-kv"><span>Opening peace</span><select id="skirmish-peace-select"><option value="0">None</option><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option></select></label>
+                    <label class="ms-kv"><span>Cease-fire</span><select id="skirmish-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select></label></div>
+                    <div class="ms-group"><h3>Money</h3><label class="ms-kv"><span>Starting credits</span><select id="skirmish-credits-select"><option value="5000">$5,000</option><option value="10000" selected>$10,000</option><option value="25000">$25,000</option><option value="50000">$50,000</option></select></label>
+                    <label class="ms-kv"><span>Gold</span><select id="skirmish-gold-select" title="What the gold on this map is worth, on average, per square kilometer (one map tile is 100 m wide). Oil Derricks, Tunnels and salvage pay in the same proportion."><option value="abundant">Abundant</option><option value="standard" selected>Standard</option><option value="scarce">Scarce</option></select></label></div>
+                    <div class="ms-group"><h3>Battle</h3><label class="ms-kv"><span>Satellite</span><select id="skirmish-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed."><option value="off" selected>Off</option><option value="on">On</option></select></label>
+                    <label class="ms-kv"><span>Harvesters</span><select id="skirmish-harvesters-select" title="Protected: nobody can destroy a Harvester, yours or theirs, and computer players don't go for them. Refineries can still be destroyed."><option value="off" selected>Can be destroyed</option><option value="on">Protected</option></select></label>
+                    <label class="ms-kv"><span>Corps HQ support</span><select id="skirmish-corps-hq" title="Artillery, planes and reserves that you can call from Corps HQ"><option value="on" selected>On</option><option value="off">Off</option></select></label></div>
+                    <details class="ms-ally"><summary><h3>Alliance rules</h3><span class="ms-ally-says"></span></summary>
+                    <label class="ms-kv"><span>Allies share what they see</span><select id="skirmish-dip-vision"><option value="on" selected>Yes</option><option value="off">No</option></select></label>
+<label class="ms-kv"><span>Warning before leaving an alliance</span><select id="skirmish-dip-countdown"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option></select></label>
+<label class="ms-kv"><span>Fine for leaving an alliance</span><select id="skirmish-dip-penalty"><option value="0">None</option><option value="0.15">15% of credits</option><option value="0.25" selected>25% of credits</option><option value="0.50">50% of credits</option></select></label>
+<label class="ms-kv"><span>Largest alliance</span><select id="skirmish-dip-cap"><option value="auto" selected>Half the players</option><option value="0">No limit</option></select></label></details>
+                    <button type="button" class="ms-reset hidden">Back to standard rules</button>
+                  </div>
                 </div>
-                <div class="config-group">
-                  <label>OPENING PEACE</label>
-                  <select id="skirmish-peace-select">
-                    <option value="0">None (Immediate War)</option>
-                    <option value="60">1 Minute (Fast)</option>
-                    <option value="120" selected>2 Minutes (Default)</option>
-                    <option value="180">3 Minutes (Relaxed)</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>WEATHER</label>
-                  <select id="skirmish-weather-select">
-                    <option value="clear" selected>Clear Daylight</option>
-                    <option value="dusk">Golden Dusk</option>
-                    <option value="monsoon">Monsoon Storm</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>STARTING CREDITS</label>
-                  <select id="skirmish-credits-select">
-                    <option value="5000">$5,000 (Standard)</option>
-                    <option value="10000" selected>$10,000 (Rich)</option>
-                    <option value="25000">$25,000 (War Chest)</option>
-                    <option value="50000">$50,000 (Mega War)</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>GOLD AVAILABILITY</label>
-                  <select id="skirmish-gold-select" title="What the gold on this map is worth, on average, per square kilometer (one map tile is 100 m wide). Oil Derricks, Tunnels and salvage pay in the same proportion.">
-                    <option value="abundant">Abundant</option>
-                    <option value="standard" selected>Standard</option>
-                    <option value="scarce">Scarce</option>
-                  </select>
-                </div>
+              </section>
               </div>
-              <div class="config-row config-row-4 config-row-6 config-row-8 diplomacy-cfg-row">
-                <div class="config-group">
-                  <label>SATELLITE</label>
-                  <select id="skirmish-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed.">
-                    <option value="off" selected>OFF — Fog of War</option>
-                    <option value="on">ON — Full Map</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>HARVESTERS</label>
-                  <select id="skirmish-harvesters-select" title="Protected: nobody can destroy a Harvester, yours or theirs, and computer players don't go for them. Refineries can still be destroyed.">
-                    <option value="off" selected>Can Be Destroyed</option>
-                    <option value="on">PROTECTED</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>CEASE-FIRE</label>
-                  <select id="skirmish-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select>
-                </div>
-                <div class="config-group">
-                  <label>ALLIED SHARED VISION</label>
-                  <select id="skirmish-dip-vision">
-                    <option value="on" selected>YES — Share Fog &amp; Radar</option>
-                    <option value="off">NO — Separate Vision</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>REVOKE WARNING</label>
-                  <select id="skirmish-dip-countdown">
-                    <option value="30">30 Seconds</option>
-                    <option value="45">45 Seconds</option>
-                    <option value="60" selected>60 Seconds (Default)</option>
-                    <option value="90">90 Seconds</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>BREACH PENALTY</label>
-                  <select id="skirmish-dip-penalty">
-                    <option value="0">0% (Free)</option>
-                    <option value="0.15">15% of Credits</option>
-                    <option value="0.25" selected>25% of Credits (Default)</option>
-                    <option value="0.50">50% of Credits</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>MAX ALLIANCE SIZE</label>
-                  <select id="skirmish-dip-cap">
-                    <option value="auto" selected>Balanced (Half Players)</option>
-                    <option value="0">Unlimited (Co-op)</option>
-                  </select>
-                </div>
-                <div class="config-group">
-                  <label>⭐ CORPS HQ SUPPORT</label>
-                  <select id="skirmish-corps-hq">
-                    <option value="on" selected>ENABLED (Default)</option>
-                    <option value="off">DISABLED (Hardcore)</option>
-                  </select>
-                </div>
-              </div>
-              <div class="menu-action-bar">
-                <span id="skirmish-launch-summary" class="menu-launch-summary">⚔️ 2P • PUNJAB PLAINS (LARGE) • 2m PEACE • $10,000 • CORPS HQ ON</span>
-                <button id="btn-start-skirmish" class="primary-btn menu-launch-btn">🚀 DEPLOY TO BATTLEFIELD</button>
+              <div class="ms-foot">
+                <span id="skirmish-launch-summary" class="ms-sum"></span>
+                <button type="button" id="btn-skirmish-watch" class="ms-btn" aria-pressed="false" title="The computer plays every side and you watch. You can take command at any time">Only watch</button>
+                <button id="btn-start-skirmish" class="ms-start">Start battle</button>
               </div>
             </div>
           </div>
@@ -508,200 +447,121 @@
 
               <div id="mp-status-bar" class="mp-status-bar hidden"></div>
 
-              <div id="mp-room-panel" class="mp-room-panel hidden">
-                <div class="mp-room-header">
-                  <div class="mp-room-invite-primary">
-                    <span class="mp-room-label">ROOM</span>
-                    <span id="mp-room-code-badge" class="mp-room-code-badge">----</span>
-                    <button id="btn-mp-copy-invite" class="mp-copy-invite-btn">📋 COPY INVITE LINK</button>
-                    <button id="btn-mp-show-qr" class="mp-qr-open-btn">📱 SHOW QR</button>
-                  </div>
-                  <div class="mp-room-meta-right">
-                    <button id="btn-mp-lock" class="hud-btn" title="When OPEN, late friends can auto-expand or drop into AI armies mid-match">🔓 OPEN</button>
-                    <span id="mp-obs-count-pill" class="mp-obs-pill hidden" title="Live spectators watching this room">👁️ 0 OBS</span>
+              <div id="mp-room-panel" class="ms ms-online hidden">
+                <div class="ms-top"><button type="button" class="ms-back" data-ms-back aria-label="Back to the menu"><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M8 1L2 7.5l6 6.5" /></svg></button><h2>Room <span data-room-code></span></h2><button type="button" class="ms-btn" data-ms-open="room">Invite</button><button type="button" class="ms-btn" data-ms-open="chat">Chat <b id="mp-chat-unread"></b></button></div>
+                <section class="ms-fold" data-fold="room">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>Room</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>Room</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-room">
+                    <div class="ms-room-code"><span>Room</span><b id="mp-room-code-badge">----</b></div>
+                    <button type="button" id="btn-mp-copy-invite" class="ms-btn">Copy invite link</button>
+                    <button type="button" id="btn-mp-show-qr" class="ms-btn">QR code</button>
                     <span id="mp-conn-pill" class="mp-conn-pill">CONNECTED</span>
-                    <button id="btn-mp-leave" class="hud-btn danger-btn">LEAVE</button>
+                    <span class="ms-gap"></span>
+                    <span id="mp-lock-says" class="ms-dim"></span>
+                    <button type="button" id="btn-mp-lock" class="ms-btn"></button>
+                    <button type="button" id="btn-mp-leave" class="ms-btn">Leave room</button>
+                  </div>
+                  <div id="mp-qr-panel" class="mp-qr-panel hidden">
+                    <div id="mp-qr-svg" class="mp-qr-svg"></div>
+                    <div class="mp-qr-info">
+                      <b id="mp-qr-heading">Scan with a phone or tablet to join</b>
+                      <div id="mp-qr-url" class="mp-qr-url"></div>
+                      <button type="button" id="btn-mp-close-qr" class="ms-btn">Hide QR code</button>
+                    </div>
                   </div>
                 </div>
-
-                <!-- Instant Offline QR Code Drawer for iPad / Phone Friends -->
-                <div id="mp-qr-panel" class="mp-qr-panel hidden">
-                  <div id="mp-qr-svg" class="mp-qr-svg"></div>
-                  <div class="mp-qr-info">
-                    <b id="mp-qr-heading">Scan with iPad or Phone Camera to Join!</b>
-                    <div id="mp-qr-url" class="mp-qr-url"></div>
-                    <button id="btn-mp-close-qr" class="hud-btn" style="align-self:flex-start;">✕ HIDE QR</button>
-                  </div>
-                </div>
-
-                <!-- Live 60-Second Open Launch Countdown Banner -->
+              </section>
+                <!-- Live countdown to an open launch -->
                 <div id="mp-countdown-banner" class="mp-countdown-banner hidden">
                   <span id="mp-countdown-text"></span>
-                  <button id="btn-mp-banner-cancel" class="hud-btn danger-btn mp-banner-cancel-btn hidden">✕ CANCEL LAUNCH</button>
+                  <button id="btn-mp-banner-cancel" class="hud-btn danger-btn mp-banner-cancel-btn hidden">Cancel launch</button>
                 </div>
-
-                <div class="skirmish-top-bar">
-                  <div class="skirmish-count-group">
-                    <label>PLAYERS (AUTO-EXPANDS UP TO 6P)</label>
-                    <div id="mp-player-count" class="skirmish-count-pills">
-                      <button class="pcount-btn mp-pcount-btn active" data-mp-pcount="2">2P</button>
-                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="3">3P</button>
-                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="4">4P</button>
-                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="5">5P</button>
-                      <button class="pcount-btn mp-pcount-btn" data-mp-pcount="6">6P</button>
+              <div class="ms-main">
+              <div class="ms-head">
+                <div class="ms-count" id="mp-player-count"><span>Players</span><div class="ms-seg" role="group" aria-label="Number of players"><button type="button" class="active" data-mp-pcount="2">2</button><button type="button" class="" data-mp-pcount="3">3</button><button type="button" class="" data-mp-pcount="4">4</button><button type="button" class="" data-mp-pcount="5">5</button><button type="button" class="" data-mp-pcount="6">6</button></div></div>
+                <div class="ms-teams" id="mp-quick-teams"><button type="button" class="ms-btn" data-teams="alone">Everyone alone</button><button type="button" class="ms-btn" data-teams="two">Two even teams</button></div>
+              </div>
+              <div id="mp-roster" class="ms-list"></div>
+              <p id="mp-observers" class="ms-note hidden"></p>
+              <section class="ms-fold" data-fold="lead">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>You lead</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>You lead</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-lead" data-lead="mp">
+                    <div class="ms-lead-row">
+                      <div><h3>How you lead</h3><p data-lead-about></p></div>
+                      <div class="ms-seg" role="group" aria-label="Level of command">
+                        <button type="button" data-lead-scope="off">Tactical, alone</button>
+                        <button type="button" data-lead-scope="economy">Tactical, with help</button>
+                        <button type="button" data-lead-scope="full">Strategic</button>
+                      </div>
                     </div>
+                    
                   </div>
-                  <span id="mp-role-hint" class="skirmish-hint">Host configures rules &amp; AI slots; each player picks their own country, color &amp; Team.</span>
                 </div>
-
-                <div id="mp-roster" class="skirmish-roster-grid"></div>
-
-                <!-- Crisp 1-Line Match Rules Summary for Non-Host Guests (hides 9 disabled dropdowns!) -->
-                <div id="mp-guest-summary" class="mp-guest-summary hidden"></div>
-
-                <div id="mp-host-settings">
-                  <div class="config-row config-row-4 config-row-6">
-                    <div class="config-group">
-                      <label>MAP TERRAIN</label>
-                      <select id="mp-map-select">
-                        <option value="plains">Punjab Plains (Balanced)</option>
-                        <option value="mountains">Khyber Pass (Chokepoints)</option>
-                        <option value="delta">Bengal Delta (Rivers)</option>
-                        <option value="himalaya">Himalayan Frontier</option>
-                        <option value="forest">Chittagong Hills (Jungle)</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>MAP SIZE</label>
-                      <select id="mp-size-select">
-                        <option value="standard">Standard (64×48)</option>
-                        <option value="large" selected>Large (96×72)</option>
-                        <option value="huge">Huge (128×96)</option>
-                        <option value="massive">Massive (160×120)</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>OPENING PEACE</label>
-                      <select id="mp-peace-select">
-                        <option value="0">None (Immediate War)</option>
-                        <option value="60">1 Minute (Fast)</option>
-                        <option value="120" selected>2 Minutes (Default)</option>
-                        <option value="180">3 Minutes (Relaxed)</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>LOCKED GAME SPEED</label>
-                      <select id="mp-speed-select">
-                        <option value="0.65">0.65× (Tactical)</option>
-                        <option value="0.8" selected>0.8× (Balanced)</option>
-                        <option value="1">1.0× (Fast)</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>STARTING CREDITS</label>
-                      <select id="mp-credits-select">
-                        <option value="5000">$5,000 (Standard)</option>
-                        <option value="10000" selected>$10,000 (Rich)</option>
-                        <option value="20000">$20,000 (War Chest)</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>GOLD AVAILABILITY</label>
-                      <select id="mp-gold-select" title="What the gold on this map is worth, on average, per square kilometer (one map tile is 100 m wide). Oil Derricks, Tunnels and salvage pay in the same proportion.">
-                        <option value="abundant">Abundant</option>
-                        <option value="standard" selected>Standard</option>
-                        <option value="scarce">Scarce</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="config-row config-row-4 config-row-6 config-row-9 diplomacy-cfg-row">
-                    <div class="config-group config-satellite">
-                      <label>SATELLITE</label>
-                      <select id="mp-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed.">
-                        <option value="off" selected>OFF — Fog of War</option>
-                        <option value="on">ON — Full Map</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>HARVESTERS</label>
-                      <select id="mp-harvesters-select" title="Protected: nobody can destroy a Harvester, yours or theirs, and computer players don't go for them. Refineries can still be destroyed.">
-                        <option value="off" selected>Can Be Destroyed</option>
-                        <option value="on">PROTECTED</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>CEASE-FIRE</label>
-                      <select id="mp-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select>
-                    </div>
-                    <div class="config-group">
-                      <label>STRATEGIC COMMAND</label>
-                      <select id="mp-commander-select" title="On: every player may use Strategic Command and an AI Sector Commander, at Normal level for all. Off: everybody leads alone.">
-                        <option value="on" selected>ON — Everyone</option>
-                        <option value="off">OFF — No AI Help</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>DRIVE TANKS (3D)</label>
-                      <select id="mp-driving-select" title="On: every player may drive one tank at a time in the 3D view. It takes as much as four, and every second tank it destroys comes back to its owner. Phones and tablets can drive too if they can show 3D.">
-                        <option value="off" selected>OFF</option>
-                        <option value="on">ON (One Each)</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>ALLIED SHARED VISION</label>
-                      <select id="mp-dip-vision">
-                        <option value="on" selected>YES — Share Fog &amp; Radar</option>
-                        <option value="off">NO — Separate Vision</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>REVOKE WARNING</label>
-                      <select id="mp-dip-countdown">
-                        <option value="30">30 Seconds</option>
-                        <option value="45">45 Seconds</option>
-                        <option value="60" selected>60 Seconds (Default)</option>
-                        <option value="90">90 Seconds</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>BREACH PENALTY</label>
-                      <select id="mp-dip-penalty">
-                        <option value="0">0% (Free)</option>
-                        <option value="0.15">15% of Credits</option>
-                        <option value="0.25" selected>25% of Credits (Default)</option>
-                        <option value="0.50">50% of Credits</option>
-                      </select>
-                    </div>
-                    <div class="config-group">
-                      <label>MAX ALLIANCE SIZE</label>
-                      <select id="mp-dip-cap">
-                        <option value="auto" selected>Balanced (Half Players)</option>
-                        <option value="0">Unlimited (Co-op)</option>
-                      </select>
+              </section>
+              <section class="ms-fold" data-fold="chat">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>Chat</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>Chat</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-chat">
+                    <div id="mp-chat-list" class="mp-chat-list" aria-live="polite"></div>
+                    <div class="mp-chat-input-row">
+                      <input id="mp-chat-input" type="text" maxlength="160" aria-label="Message to the room" placeholder="Message to the room" />
+                      <button type="button" id="btn-mp-chat-send" class="ms-btn">Send</button>
                     </div>
                   </div>
                 </div>
-
-                <!-- Compact Lobby Chat -->
-                <div class="mp-chat-box">
-                  <div id="mp-chat-list" class="mp-chat-list"></div>
-                  <div class="mp-chat-input-row">
-                    <input id="mp-chat-input" type="text" maxlength="160" placeholder="Quick lobby chat (e.g. 'Join Team A with me!' or 'Wait 30s for Ali')…" />
-                    <button id="btn-mp-chat-send" class="hud-btn">SEND</button>
+              </section>
+              </div>
+              <div class="ms-side" id="mp-host-settings">
+              <section class="ms-fold" data-fold="map">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>Map</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>Map</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-map">
+                    <canvas id="mp-map-preview" class="ms-preview" role="img" aria-label="A map of this kind, with the starting places"></canvas>
+                    <div class="ms-map-facts">
+                      <div class="map-pick"><select id="mp-map-select" aria-label="Map"><option value="plains">Punjab Plains</option><option value="mountains">Khyber Pass</option><option value="delta">Bengal Delta</option><option value="himalaya">Himalayan Frontier</option><option value="forest">Chittagong Hills</option></select></div>
+                      <label class="ms-kv"><span>Size</span><select id="mp-size-select"><option value="standard">Standard</option><option value="large" selected>Large</option><option value="huge">Huge</option><option value="massive">Massive</option></select></label>
+                      <label class="ms-kv"><span>Speed</span><select id="mp-speed-select" title="Everybody in the room plays at this speed"><option value="0.65" selected>0.65×</option><option value="0.8">0.8×</option><option value="1">1×</option></select></label>
+                    </div>
+                    <p class="ms-note">An example. The land and who starts where are new in every battle.</p>
                   </div>
                 </div>
-
-                <div class="mp-action-bar">
-                  <div class="mp-action-left">
-                    <span id="mp-ready-summary" class="mp-ready-summary">✓ 1 / 1 HUMAN READY</span>
-                    <button id="btn-mp-toggle-obs" class="hud-btn mp-obs-toggle-btn" title="Watch the match as a live Observer without taking a player seat">👁️ WATCH AS OBSERVER</button>
-                  </div>
-                  <div class="mp-action-right">
-                    <button id="btn-mp-ready" class="hud-btn mp-ready-btn">✓ MARK READY</button>
-                    <button id="btn-mp-start" class="primary-btn mp-start-btn">🚀 START MATCH</button>
+              </section>
+              <section class="ms-fold" data-fold="rules">
+                <button type="button" class="ms-tap" aria-expanded="false"><b>Rules</b><span class="ms-says"></span><svg class="ms-go" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" /></svg></button>
+                <div class="ms-body">
+                  <div class="ms-sheet-head"><h2>Rules</h2><button type="button" class="ms-btn" data-ms-done>Done</button></div>
+                  <div class="ms-rules">
+                    <div class="ms-group"><h3>Time</h3><label class="ms-kv"><span>Opening peace</span><select id="mp-peace-select"><option value="0">None</option><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option></select></label>
+                    <label class="ms-kv"><span>Cease-fire</span><select id="mp-ceasefire-select" title="If nobody has won by this time on the match clock, the battle ends in a draw: everybody who still holds a base has held out, whatever the losses."></select></label></div>
+                    <div class="ms-group"><h3>Money</h3><label class="ms-kv"><span>Starting credits</span><select id="mp-credits-select"><option value="5000">$5,000</option><option value="10000" selected>$10,000</option><option value="20000">$20,000</option></select></label>
+                    <label class="ms-kv"><span>Gold</span><select id="mp-gold-select" title="What the gold on this map is worth, on average, per square kilometer (one map tile is 100 m wide). Oil Derricks, Tunnels and salvage pay in the same proportion."><option value="abundant">Abundant</option><option value="standard" selected>Standard</option><option value="scarce">Scarce</option></select></label></div>
+                    <div class="ms-group"><h3>Battle</h3><label class="ms-kv"><span>Satellite</span><select id="mp-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed."><option value="off" selected>Off</option><option value="on">On</option></select></label>
+                    <label class="ms-kv"><span>Harvesters</span><select id="mp-harvesters-select" title="Protected: nobody can destroy a Harvester, yours or theirs, and computer players don't go for them. Refineries can still be destroyed."><option value="off" selected>Can be destroyed</option><option value="on">Protected</option></select></label>
+                    <label class="ms-kv"><span>Strategic Command</span><select id="mp-commander-select" title="On: every player may use Strategic Command and an AI Sector Commander, at Normal level for all. Off: everybody leads alone."><option value="on" selected>Everyone</option><option value="off">Off</option></select></label>
+                    <label class="ms-kv"><span>Drive tanks in 3D</span><select id="mp-driving-select" title="On: every player may drive one tank at a time in the 3D view. It takes as much as four, and every second tank it destroys comes back to its owner. Phones and tablets can drive too if they can show 3D."><option value="off" selected>Off</option><option value="on">One each</option></select></label></div>
+                    <details class="ms-ally"><summary><h3>Alliance rules</h3><span class="ms-ally-says"></span></summary>
+                    <label class="ms-kv"><span>Allies share what they see</span><select id="mp-dip-vision"><option value="on" selected>Yes</option><option value="off">No</option></select></label>
+<label class="ms-kv"><span>Warning before leaving an alliance</span><select id="mp-dip-countdown"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option></select></label>
+<label class="ms-kv"><span>Fine for leaving an alliance</span><select id="mp-dip-penalty"><option value="0">None</option><option value="0.15">15% of credits</option><option value="0.25" selected>25% of credits</option><option value="0.50">50% of credits</option></select></label>
+<label class="ms-kv"><span>Largest alliance</span><select id="mp-dip-cap"><option value="auto" selected>Half the players</option><option value="0">No limit</option></select></label></details>
+                    <button type="button" class="ms-reset hidden">Back to standard rules</button>
                   </div>
                 </div>
+              </section>
+              <p id="mp-role-hint" class="ms-note"></p>
+              </div>
+              <div class="ms-foot">
+                <span id="mp-ready-summary" class="ms-sum"></span>
+                <button type="button" id="btn-mp-toggle-obs" class="ms-btn">Only watch</button>
+                <button type="button" id="btn-mp-ready" class="ms-start ms-ready">I am ready</button>
+                <button type="button" id="btn-mp-start" class="ms-start">Start match</button>
+              </div>
               </div>
             </div>
           </div>
@@ -855,6 +715,14 @@
               <button type="button" class="input-seg-btn active" data-staff-scope="off">None</button>
             </div>
             <div class="staff-scope-both hidden" data-level-part="strategic">Tactical and Base &amp; Econ</div>
+            <div data-rank-row>
+              <div class="set-label"><b>Your <span data-ai-commander>Sector Commander</span></b></div>
+              <div class="input-seg-group staff-scope-group three">
+                <button type="button" class="input-seg-btn" data-staff-rank="normal"><b>Major</b><small><span class="rank-stars" aria-hidden="true">★</span> Normal</small></button>
+                <button type="button" class="input-seg-btn" data-staff-rank="hard"><b>Brigadier</b><small><span class="rank-stars" aria-hidden="true">★★</span> Hard</small></button>
+                <button type="button" class="input-seg-btn" data-staff-rank="expert"><b>Major General</b><small><span class="rank-stars" aria-hidden="true">★★★</span> Expert</small></button>
+              </div>
+            </div>
             <p id="hud-staff-scope-desc" class="set-about">Tactical Command: you run the base and lead the troops.</p>
           </div>
           <div id="hud-assistant-section">
@@ -867,6 +735,9 @@
           </div>
         </div>
       </section>
+
+      <!-- One player of the match setup, offline and online -->
+      <div id="ms-seat-panel" class="ms-panel hidden" role="dialog" aria-modal="true" aria-label="Player"><div class="ms-panel-in"></div></div>
 
       <!-- Host Launch Confirmation Modal (Start Immediately / 60s Countdown / Cancel) -->
       <div id="mp-launch-modal" class="overlay hidden" style="z-index:83;">
@@ -1208,6 +1079,15 @@
             </div>
             <!-- The first step of a battle, and later behind the level in the strip -->
             <div id="hq-level" class="hq-body">
+              <div class="hq-rank" data-rank-row>
+                <h3 id="hq-rank-title">Your <span data-ai-commander>Sector Commander</span></h3>
+                <div class="hq-seg" role="group" aria-labelledby="hq-rank-title">
+                  <button type="button" data-staff-rank="normal"><b>Major</b><small><span class="rank-stars" aria-hidden="true">★</span> Normal</small></button>
+                  <button type="button" data-staff-rank="hard"><b>Brigadier</b><small><span class="rank-stars" aria-hidden="true">★★</span> Hard</small></button>
+                  <button type="button" data-staff-rank="expert"><b>Major General</b><small><span class="rank-stars" aria-hidden="true">★★★</span> Expert</small></button>
+                </div>
+                <p class="hq-note" data-rank-about></p>
+              </div>
               <h3>How do you want to command?</h3>
               <div class="hq-levels">
                 <section class="hq-level-card" data-level="strategic">
