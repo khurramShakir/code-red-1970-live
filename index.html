@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Code Red: 1970" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="files-list" content="assets/files-fd412a6f7d06fcaa.json" />
+    <meta name="files-list" content="assets/files-2a42bf91f7821e5f.json" />
     <link rel="manifest" href="./manifest.webmanifest?v=2" />
     <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
@@ -82,7 +82,7 @@
       #loading-skip.hidden { display: block !important; visibility: hidden; } /* keeps its place, so nothing jumps */
       #loading-skip:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
     </style>
-    <script type="module" crossorigin src="./assets/index-D_bSKsZV.js"></script>
+    <script type="module" crossorigin src="./assets/index-DOAlbmQU.js"></script>
     
   </head>
   <body>
@@ -105,7 +105,7 @@
         again.onclick = function () { location.reload(); };
       }, true);
     </script>
-    <link rel="stylesheet" crossorigin href="./assets/index-NzoSdIgJ.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-h287AtmK.css">
     <div id="app">
       <!-- Symbols of the bars, drawn in the color of the text -->
       <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -211,7 +211,7 @@
                   <input type="checkbox" id="chk-play-as-main" checked />
                   <span>Play as my country</span>
                 </label>
-                <label class="play-as-main-toggle" title="Enable ⭐ Corps HQ Rear Support (War Funds, Air Cover, Reinforcements). Disabled in Online Multiplayer.">
+                <label class="play-as-main-toggle" title="Enable ⭐ Corps HQ Rear Support (War Funds, Air Cover, Reinforcements).">
                   <input type="checkbox" id="chk-campaign-corps-hq" checked />
                   <span>Corps HQ support</span>
                 </label>
@@ -544,7 +544,8 @@
                     <div class="ms-group"><h3>Battle</h3><label class="ms-kv"><span>Satellite</span><select id="mp-satellite-select" title="On: everybody sees the whole map from the start, the computer players too, with clouds drifting over it. Hidden snipers, commandos and mines stay hidden. Spy planes and scouts are not needed."><option value="off" selected>Off</option><option value="on">On</option></select></label>
                     <label class="ms-kv"><span>Harvesters</span><select id="mp-harvesters-select" title="Protected: nobody can destroy a Harvester, yours or theirs, and computer players don't go for them. Refineries can still be destroyed."><option value="off" selected>Can be destroyed</option><option value="on">Protected</option></select></label>
                     <label class="ms-kv"><span>Strategic Command</span><select id="mp-commander-select" title="On: every player may use Strategic Command and an AI Sector Commander, at Normal level for all. Off: everybody leads alone."><option value="on" selected>Everyone</option><option value="off">Off</option></select></label>
-                    <label class="ms-kv"><span>Drive tanks in 3D</span><select id="mp-driving-select" title="On: every player may drive one tank at a time in the 3D view. It takes as much as four, and every second tank it destroys comes back to its owner. Phones and tablets can drive too if they can show 3D."><option value="off" selected>Off</option><option value="on">One each</option></select></label></div>
+                    <label class="ms-kv"><span>Drive tanks in 3D</span><select id="mp-driving-select" title="On: every player may drive one tank at a time in the 3D view. It takes as much as four, and every second tank it destroys comes back to its owner. Phones and tablets can drive too if they can show 3D."><option value="off" selected>Off</option><option value="on">One each</option></select></label>
+                    <label class="ms-kv"><span>Corps Support</span><select id="mp-corps-select" title="On: every player has 3 free calls in a battle. Each call brings an infantry company, a small tank column, Air Cover or $2,500. The first one is possible after 5 minutes, then 3 minutes apart. Computer players have none."><option value="off" selected>Off</option><option value="on">3 free calls each</option></select></label></div>
                     <details class="ms-ally"><summary><h3>Alliance rules</h3><span class="ms-ally-says"></span></summary>
                     <label class="ms-kv"><span>Allies share what they see</span><select id="mp-dip-vision"><option value="on" selected>Yes</option><option value="off">No</option></select></label>
 <label class="ms-kv"><span>Warning before leaving an alliance</span><select id="mp-dip-countdown"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option></select></label>
@@ -593,7 +594,7 @@
                   <li><b>Combat Engineer</b> Yellow hard-hat specialist repairs damaged buildings and captures neutral Oil Derricks.</li>
                   <li><b>Alliances &amp; Co-Op AI</b> Open <b>Allies</b> in the top bar to propose treaties, ping <b>⚔️ Attack / 🛡️ Defend / 💰 Funds</b>, or click any AI ally squad to <b>🎮 Borrow</b>.</li>
                   <li><b>Human Ally Lend</b> Select your combat squad → <b>📤 LEND TO [ALLY]</b> for zero-tug-of-war delegation (<b>↩ RECALL</b> anytime).</li>
-                  <li><b>⭐ Corps HQ [F8 / `]</b> Single-player Rear Command (War Funds, Air Cover, marching Reserve Columns) — <b>always disabled Online</b>.</li>
+                  <li><b>⭐ Corps HQ [F8 / `]</b> Rear Command (War Funds, Air Cover, marching Reserve Columns) in battles against the computer. <b>Online</b> every player has 3 free calls, if the host allows Corps Support.</li>
                 </ul>
               </div>
             </div>
@@ -1222,6 +1223,12 @@
                 </div>
                 <div id="hq-list" class="hq-list"></div>
               </div>
+            </div>
+            <!-- Online only: a few free calls, when the host allows them -->
+            <div id="corps-tab-calls" class="hq-body hq-rear hq-calls hidden">
+              <div id="corps-calls-left"></div>
+              <div id="corps-calls-column"></div>
+              <div id="corps-calls-list" class="hq-calls-list"></div>
             </div>
             <div id="corps-tab-rear" class="hq-body hq-rear hidden">
               <div class="cheat-subhead">Economy and tactical support</div>
